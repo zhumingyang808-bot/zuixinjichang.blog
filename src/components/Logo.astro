@@ -1,0 +1,81 @@
+---
+interface Props {
+  dark?: boolean;
+  showText?: boolean;
+  size?: number;
+}
+const { dark = false, showText = true, size = 34 } = Astro.props;
+---
+
+<span class="zx-logo" class:list={[{ 'zx-logo--dark': dark }]}>
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <rect
+      width="40"
+      height="40"
+      rx="10"
+      fill={dark ? '#1F232B' : '#15171B'}
+    />
+    <path
+      d="M9 12.5H28.5L13.5 27.5H31"
+      stroke="#E8EBF0"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M9 20.5L20 10.5L30.5 20.5"
+      stroke="#2B8CFF"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="31" cy="27.5" r="2.6" fill="#0066CC" />
+  </svg>
+  {
+    showText && (
+      <span class="zx-logo__text">
+        <span class="zx-logo__cn">最新机场</span>
+        <span class="zx-logo__en">ZuiXinJiChang</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .zx-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .zx-logo--dark {
+    color: #FFFFFF;
+  }
+  .zx-logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .zx-logo__cn {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .zx-logo__en {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+  .zx-logo--dark .zx-logo__en {
+    color: #9CA3AF;
+  }
+</style>

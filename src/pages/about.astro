@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="关于我们 - 最新机场 (zuixinjichang.blog)"
+  description="了解最新机场的定位、品牌收录标准、年度内容更新机制以及我们如何帮助用户理性比较机场与代理客户端。"
+>
+  <section class="section">
+    <div class="container policy-wrap" data-pagefind-body>
+      <h1>关于最新机场（ZuiXinJiChang）</h1>
+      <p class="policy-lead">
+        最新机场（<code>zuixinjichang.blog</code>）是一个专注于年度机场推荐、梯子排行榜、套餐价格对比与代理客户端教程的中文网络服务指南。
+      </p>
+
+      <h2>我们的建设原则</h2>
+      <ul>
+        <li><strong>资料可核对</strong>：所有收录品牌的套餐金额、流量配额、优惠码与官网入口均来自站长核对后的统一数据源，不虚构未确认的测速跑分或用户评价。</li>
+        <li><strong>跨年度透明维护</strong>：严格区分已完成核对的 2026 年度资料与面向 2027 年的前瞻观察，仅在完成实际复核后调整年份状态与更新日期。</li>
+        <li><strong>同口径价格对比</strong>：坚持将月付、年付与一次性不限时套餐分开对比，不以年付折算价冒充月付价格，也不把不限时总流量写成月流量。</li>
+        <li><strong>实用导向</strong>：除了品牌档案外，持续提供 Clash Verge Rev、Shadowrocket、Mihomo 与常见断连排查指南，帮助读者解决实际使用问题。</li>
+      </ul>
+
+      <h2>商业关系与编辑说明</h2>
+      <p>
+        本站部分品牌入口包含推广合作链接（外链均标注 <code>rel="nofollow sponsored noopener noreferrer"</code>）。首页与排行榜中的前六顺位代表本站编辑推荐展示顺序，并不代表全网所有用户在不同地区宽带下均可获得完全一致的速率表现。读者可根据自身预算、设备与地区条件理性选择。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap { max-width: 780px; line-height: 1.85; }
+  .policy-wrap h1 { font-size: 2rem; margin-bottom: 14px; }
+  .policy-wrap h2 { font-size: 1.3rem; margin-top: 2em; margin-bottom: 10px; }
+  .policy-lead { font-size: 1.05rem; color: var(--text-secondary); }
+  .policy-wrap ul { padding-left: 1.3em; display: grid; gap: 8px; }
+</style>

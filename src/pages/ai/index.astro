@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'AI 网络专题：ChatGPT、Claude 与 Gemini 节点及地区条件 - 最新机场';
+const description = '梳理 ChatGPT、Claude 与 Gemini 对节点地区、出口 IP 洁净度与分流规则的实际要求，附故障排查与适用机场参考。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">AI 网络专题</span>
+        <h1 class="section-title">ChatGPT、Claude 与 Gemini 网络使用专题</h1>
+        <p class="section-desc">
+          AI 工具对出口 IP 归属地与风控评分要求显著高于普通网页浏览。本专题汇总地区选择原则与常见拦截处理方案。
+        </p>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-card">
+          <h2>节点地区适配要点</h2>
+          <ul>
+            <li><strong>香港节点</strong>：通常不在 OpenAI / Anthropic / Google Gemini 官方支持区域内，直接连接往往报错。</li>
+            <li><strong>日本 / 新加坡 / 台湾</strong>：延迟较低且多数情况下符合地区要求，适合作为主力 AI 分流节点。</li>
+            <li><strong>美国节点</strong>：地区覆盖最完整，但部分廉价机房 IP 段容易触发 Cloudflare 人机验证或降智。</li>
+          </ul>
+          <a href="/knowledge/ai-network-requirements/" class="btn btn-primary">阅读完整 AI 网络条件指南</a>
+        </div>
+
+        <div class="ai-card">
+          <h2>连上机场却无法访问怎么办？</h2>
+          <ul>
+            <li>检查客户端是否处于「规则模式」且 AI 域名已被正确归入代理规则组。</li>
+            <li>确认未同时开启浏览器其他代理插件或系统级残留代理配置。</li>
+            <li>清理浏览器站点 Cookie 后切换至日本或新加坡干净节点重试。</li>
+          </ul>
+          <a href="/troubleshooting/connected-but-cant-access-chatgpt/" class="btn btn-secondary">查看详细排查步骤</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ai-card { padding: 26px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-lg); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .ai-card h2 { margin: 0; font-size: 1.3rem; }
+  .ai-card ul { margin: 0; padding-left: 1.25em; color: var(--text-secondary); line-height: 1.75; display: grid; gap: 8px; }
+</style>

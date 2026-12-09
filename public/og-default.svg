@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F3F8"/>
+    </linearGradient>
+    <linearGradient id="trackGrad" x1="120" y1="480" x2="1080" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0057B8"/>
+      <stop offset="100%" stop-color="#2E90FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <path d="M100 470C360 470 480 210 740 210C920 210 1000 150 1120 140" stroke="#DFE3E8" stroke-width="26" stroke-linecap="round"/>
+  <path d="M100 470C360 470 480 210 740 210C920 210 1000 150 1120 140" stroke="url(#trackGrad)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="96" y="110" width="84" height="84" rx="22" fill="#15171B"/>
+  <path d="M114 136H158L124 170H162" stroke="#E8EBF0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="162" cy="170" r="5" fill="#0066CC"/>
+  <text x="205" y="168" fill="#15171B" font-family="sans-serif" font-size="46" font-weight="700">最新机场 · ZuiXinJiChang</text>
+  <text x="96" y="290" fill="#15171B" font-family="sans-serif" font-size="58" font-weight="700">2026最新机场推荐与梯子排行榜</text>
+  <text x="96" y="360" fill="#515866" font-family="sans-serif" font-size="30">2027机场选购指南 · 套餐价格对比 · Clash与Shadowrocket教程</text>
+  <text x="96" y="540" fill="#0066CC" font-family="sans-serif" font-size="26" font-weight="600">zuixinjichang.blog</text>
+</svg>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft && data.category === 'troubleshooting'));
+const title = '机场故障排查中心：节点超时、订阅失败与晚高峰慢解决 - 最新机场';
+const description = '针对机场节点全部超时、Clash订阅更新失败、宽带屏蔽、晚高峰减速与无法访问ChatGPT提供逐步排查指南。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">故障排查 · {articles.length} 篇指南</span>
+        <h1 class="section-title">机场与客户端常见故障排查</h1>
+        <p class="section-desc">
+          按症状定位原因，提供可执行的检查顺序、验证标志与恢复办法。
+        </p>
+      </div>
+
+      <div class="hub-grid">
+        {articles.map((post) => (
+          <a href={post.data.customPath} class="hub-card">
+            <span class="badge badge--blue">{post.data.categoryLabel}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <span class="hub-meta">核对日期：{post.data.updatedAt} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-card { padding: 22px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-md); color: var(--text-primary); display: flex; flex-direction: column; gap: 10px; }
+  .hub-card:hover { border-color: var(--brand-blue); }
+  .hub-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.35; }
+  .hub-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+  .hub-meta { font-size: 0.8125rem; font-weight: 600; color: var(--brand-blue); }
+</style>

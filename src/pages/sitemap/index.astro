@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+
+const groups = [
+  { key: 'pillar', label: '年度专题与核心支柱' },
+  { key: 'review', label: '品牌深度评测' },
+  { key: 'plans', label: '套餐与选购对比' },
+  { key: 'knowledge', label: '网络知识百科' },
+  { key: 'client', label: '客户端使用教程' },
+  { key: 'troubleshooting', label: '故障排查指南' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图 - 最新机场"
+  description="最新机场全站页面导航与文章索引，快速访问排行榜、品牌名录、套餐库、年度专题、客户端教程与政策页面。"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">全站索引</span>
+        <h1 class="section-title">HTML 网站地图</h1>
+        <p class="section-desc">汇总本站全部公开栏目、34 篇正式文章以及编辑方法与政策说明页面。</p>
+      </div>
+
+      <div class="sitemap-grid">
+        <div class="sitemap-card">
+          <h2>核心目录与工具</h2>
+          <ul>
+            <li><a href="/">最新机场首页</a></li>
+            <li><a href="/rankings/">机场排行榜（30家）</a></li>
+            <li><a href="/brands/">全部品牌名录</a></li>
+            <li><a href="/plans/">套餐价格库</a></li>
+            <li><a href="/reviews/">品牌评测栏目</a></li>
+            <li><a href="/clients/">客户端中心</a></li>
+            <li><a href="/knowledge/">网络知识栏目</a></li>
+            <li><a href="/ai/">AI 网络专题</a></li>
+            <li><a href="/troubleshooting/">故障排查中心</a></li>
+            <li><a href="/updates/">实质更新记录</a></li>
+            <li><a href="/rss.xml">RSS 订阅源</a></li>
+            <li><a href="/sitemap-index.xml">XML 网站地图</a></li>
+          </ul>
+        </div>
+
+        <div class="sitemap-card">
+          <h2>关于与政策页面</h2>
+          <ul>
+            <li><a href="/about/">关于我们</a></li>
+            <li><a href="/methodology/">编辑方法与实测核对规则</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">使用条款</a></li>
+            <li><a href="/disclaimer/">免责声明</a></li>
+            <li><a href="/corrections/">内容纠错机制</a></li>
+          </ul>
+        </div>
+
+        {groups.map((grp) => {
+          const list = articles.filter((a) => a.data.category === grp.key);
+          return (
+            <div class="sitemap-card">
+              <h2>{grp.label} ({list.length})</h2>
+              <ul>
+                {list.map((item) => (
+                  <li>
+                    <a href={item.data.customPath}>{item.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sitemap-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px) { .sitemap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sitemap-card { padding: 22px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-md); }
+  .sitemap-card h2 { margin: 0 0 12px; font-size: 1.15rem; padding-bottom: 8px; border-bottom: 1px solid var(--border-silver); }
+  .sitemap-card ul { margin: 0; padding-left: 1.2em; display: grid; gap: 7px; font-size: 0.9rem; }
+</style>

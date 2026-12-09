@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((entry) => {
+    const slug = entry.data.customPath.replace(/^\/|\/$/g, '');
+    return {
+      params: { slug },
+      props: { entry, allArticles: articles },
+    };
+  });
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const categoryHrefMap: Record<string, string> = {
+  pillar: '/airport-recommend/',
+  review: '/reviews/',
+  plans: '/plans/',
+  knowledge: '/knowledge/',
+  client: '/clients/',
+  troubleshooting: '/troubleshooting/',
+};
+
+const relatedArticles = entry.data.relatedPaths
+  .map((path: string) => {
+    const found = allArticles.find((a) => a.data.customPath === path);
+    return found
+      ? {
+          title: found.data.title,
+          href: found.data.customPath,
+          categoryLabel: found.data.categoryLabel,
+        }
+      : null;
+  })
+  .filter((x): x is { title: string; href: string; categoryLabel: string } => Boolean(x));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  categoryLabel={entry.data.categoryLabel}
+  categoryHref={categoryHrefMap[entry.data.category] || '/'}
+  customPath={entry.data.customPath}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  directAnswer={entry.data.directAnswer}
+  headings={headings}
+  faq={entry.data.faq}
+  relatedArticles={relatedArticles}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,474 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+import { TOP_SIX_BRANDS } from '../data/brands/index';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  categoryLabel: string;
+  categoryHref: string;
+  customPath: string;
+  publishedAt: string;
+  updatedAt: string;
+  directAnswer: string;
+  headings?: HeadingItem[];
+  faq?: FaqItem[];
+  relatedArticles?: Array<{ title: string; href: string; categoryLabel: string }>;
+}
+
+const {
+  title,
+  description,
+  categoryLabel,
+  categoryHref,
+  customPath,
+  publishedAt,
+  updatedAt,
+  directAnswer,
+  headings = [],
+  faq = [],
+  relatedArticles = [],
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const canonicalUrl = new URL(customPath, SITE_CONFIG.siteUrl).toString();
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: categoryLabel, item: new URL(categoryHref, SITE_CONFIG.siteUrl).toString() },
+      { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: publishedAt,
+    dateModified: updatedAt,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: canonicalUrl,
+    author: { '@type': 'Organization', name: SITE_CONFIG.name },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  },
+];
+
+if (faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  });
+}
+---
+
+<BaseLayout title={`${title} - ${SITE_CONFIG.name}`} description={description} ogType="article" jsonLd={schemas}>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <article class="article-page">
+    <div class="container article-shell">
+      <div class="article-main" data-pagefind-body>
+        <nav class="breadcrumb" aria-label="面包屑导航" data-pagefind-ignore="all">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href={categoryHref}>{categoryLabel}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </nav>
+
+        <header class="article-header">
+          <span class="badge badge--blue">{categoryLabel}</span>
+          <h1 class="article-title">{title}</h1>
+          <div class="article-meta">
+            <span>发布：{publishedAt}</span>
+            <span>最近核对：{updatedAt}</span>
+            <span>来源：最新机场编辑部</span>
+          </div>
+          <div class="direct-answer">
+            <div class="direct-answer__label">核心结论与直接回答</div>
+            <p class="direct-answer__text">{directAnswer}</p>
+          </div>
+        </header>
+
+        {tocHeadings.length > 0 && (
+          <details class="mobile-toc" data-pagefind-ignore="all">
+            <summary class="mobile-toc__summary">文章目录（点击展开）</summary>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class:list={[{ 'toc-sub': h.depth === 3 }]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div class="prose article-content">
+          <slot />
+        </div>
+
+        {faq.length > 0 && (
+          <section class="article-faq" aria-labelledby="article-faq-title">
+            <h2 id="article-faq-title">常见问题解答</h2>
+            <div class="faq-list">
+              {faq.map((item) => (
+                <details class="faq-item">
+                  <summary class="faq-q">{item.q}</summary>
+                  <div class="faq-a">
+                    <p>{item.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {relatedArticles.length > 0 && (
+          <section class="related-box" aria-labelledby="related-title" data-pagefind-ignore="all">
+            <h2 id="related-title">延伸阅读与下一步</h2>
+            <div class="related-grid">
+              {relatedArticles.map((rel) => (
+                <a href={rel.href} class="related-card">
+                  <span class="badge">{rel.categoryLabel}</span>
+                  <span class="related-card__title">{rel.title}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="article-sidebar" aria-label="辅助导航栏" data-pagefind-ignore="all">
+        {tocHeadings.length > 0 && (
+          <div class="sidebar-card desktop-toc">
+            <h2 class="sidebar-title">本文目录</h2>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class:list={[{ 'toc-sub': h.depth === 3 }]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">2026 年度前六推荐</h2>
+          <ul class="sidebar-brands">
+            {TOP_SIX_BRANDS.map((b) => (
+              <li>
+                <a href={b.reviewSlug || '/brands/'} class="sidebar-brand-row">
+                  <span class="sidebar-rank">0{b.rank}</span>
+                  <span class="sidebar-brand-name">{b.name}</span>
+                  <span class="sidebar-brand-price">
+                    ¥{b.plans[0]?.priceCny ?? '--'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/rankings/" class="sidebar-more">查看全部 30 家排行榜 →</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">常用入口</h2>
+          <ul class="sidebar-links">
+            <li><a href="/2026/">2026 年度机场专题</a></li>
+            <li><a href="/2027/">2027 选购前瞻指南</a></li>
+            <li><a href="/plans/">月付/年付/一次性套餐库</a></li>
+            <li><a href="/clients/">Clash 与小火箭教程</a></li>
+            <li><a href="/troubleshooting/">节点超时与故障排查</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <script is:inline>
+    (() => {
+      const bar = document.getElementById('read-progress');
+      if (!bar) return;
+      const update = () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .read-progress {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--brand-blue);
+    z-index: 45;
+    transition: width 80ms linear;
+  }
+  .article-page {
+    padding-block: 28px 64px;
+  }
+  .article-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  @media (min-width: 1080px) {
+    .article-shell {
+      grid-template-columns: minmax(0, 780px) 300px;
+      justify-content: center;
+      gap: 48px;
+    }
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .breadcrumb a {
+    color: var(--text-secondary);
+  }
+  .article-header {
+    margin-bottom: 24px;
+  }
+  .article-title {
+    margin: 12px 0 14px;
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .direct-answer {
+    padding: 18px 20px;
+    background: var(--bg-blue-soft);
+    border: 1px solid #C8DDF7;
+    border-radius: var(--radius-md);
+  }
+  .direct-answer__label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--brand-blue);
+    margin-bottom: 6px;
+  }
+  .direct-answer__text {
+    margin: 0;
+    font-size: 0.96875rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+  .mobile-toc {
+    margin-bottom: 22px;
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    padding: 12px 16px;
+  }
+  @media (min-width: 1080px) {
+    .mobile-toc {
+      display: none;
+    }
+  }
+  .mobile-toc__summary {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .toc-list a {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .toc-list a:hover {
+    color: var(--brand-blue);
+  }
+  .toc-sub {
+    padding-left: 14px;
+  }
+  .article-faq {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-silver);
+  }
+  .article-faq h2 {
+    margin: 0 0 18px;
+    font-size: 1.4rem;
+  }
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  .faq-item {
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+    background: #FFFFFF;
+    padding: 14px 18px;
+  }
+  .faq-q {
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .faq-a p {
+    margin: 10px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-size: 0.9375rem;
+  }
+  .related-box {
+    margin-top: 40px;
+    padding: 22px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-silver);
+  }
+  .related-box h2 {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+  }
+  .related-card__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+  .article-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sidebar-card {
+    padding: 18px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+  }
+  .desktop-toc {
+    display: none;
+  }
+  @media (min-width: 1080px) {
+    .desktop-toc {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+    }
+  }
+  .sidebar-title {
+    margin: 0 0 12px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .sidebar-brands {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .sidebar-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-silver);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+  }
+  .sidebar-rank {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--brand-blue);
+    font-weight: 700;
+  }
+  .sidebar-brand-name {
+    flex: 1;
+    font-weight: 600;
+  }
+  .sidebar-brand-price {
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .sidebar-more {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .sidebar-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+  .sidebar-links a {
+    color: var(--text-secondary);
+  }
+</style>

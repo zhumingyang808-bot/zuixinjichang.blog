@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UPDATE_RECORDS } from '../../data/updates/index';
+import { EDITORIAL_YEARS } from '../../data/editorial-years';
+
+const title = '实质更新记录与资料复核日志 - 最新机场';
+const description = '记录最新机场站内品牌资料复核日期、套餐价格变动、年度专题修订与客户端教程实质更新历史。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">可追溯维护记录</span>
+        <h1 class="section-title">实质更新与资料复核记录</h1>
+        <p class="section-desc">
+          本站仅在完成实际资料核对、套餐修订或教程重写后记录更新日期，不使用脚本自动刷新日期。最近全站核对：{EDITORIAL_YEARS.lastSubstantiveReview}。
+        </p>
+      </div>
+
+      <div class="timeline">
+        {UPDATE_RECORDS.map((rec) => (
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <span class="badge badge--blue">{rec.category}</span>
+              <time datetime={rec.date}>{rec.date}</time>
+            </div>
+            <h2><a href={rec.targetUrl}>{rec.title}</a></h2>
+            <p>{rec.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .timeline { display: grid; gap: 14px; max-width: 860px; }
+  .timeline-item { padding: 20px 22px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-md); }
+  .timeline-head { display: flex; align-items: center; gap: 10px; font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 8px; }
+  .timeline-item h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .timeline-item p { margin: 0; color: var(--text-secondary); line-height: 1.65; font-size: 0.9375rem; }
+</style>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft && data.category === 'review'));
+const title = '品牌深度评测中心 - 最新机场';
+const description = '最新机场对快狸、极连云、光年梯、大佬云、光速云、暮光加速等前六推荐品牌的套餐结构、优惠条件与适用人群深度评测。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">独立评测 · {articles.length} 篇</span>
+        <h1 class="section-title">重点机场品牌深度评测</h1>
+        <p class="section-desc">
+          围绕本站编辑推荐前六顺位品牌（快狸、极连云、光年梯、大佬云、光速云、暮光加速）逐家拆解真实套餐与选购细节。
+        </p>
+      </div>
+
+      <div class="hub-grid">
+        {articles.map((post) => (
+          <a href={post.data.customPath} class="hub-card">
+            <span class="badge badge--blue">{post.data.categoryLabel}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <span class="hub-meta">核对日期：{post.data.updatedAt} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-card { padding: 22px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-md); color: var(--text-primary); display: flex; flex-direction: column; gap: 10px; }
+  .hub-card:hover { border-color: var(--brand-blue); }
+  .hub-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.35; }
+  .hub-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+  .hub-meta { font-size: 0.8125rem; font-weight: 600; color: var(--brand-blue); }
+</style>

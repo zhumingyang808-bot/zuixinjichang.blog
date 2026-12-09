@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 最新机场"
+  description="抱歉，你访问的页面不存在或已被移动。"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="section">
+    <div class="container not-found">
+      <div class="nf-code">404</div>
+      <h1>页面未找到</h1>
+      <p>你访问的链接可能已调整或拼写有误。你可以返回首页、查看最新机场排行榜，或使用站内搜索定位内容。</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/rankings/" class="btn btn-secondary">查看机场排行榜</a>
+        <a href="/search/" class="btn btn-ghost">站内搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 620px;
+    text-align: center;
+    padding-block: 48px;
+  }
+  .nf-code {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--brand-blue);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .not-found h1 {
+    margin: 0 0 12px;
+    font-size: 1.75rem;
+  }
+  .not-found p {
+    margin: 0 0 24px;
+    color: var(--text-secondary);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

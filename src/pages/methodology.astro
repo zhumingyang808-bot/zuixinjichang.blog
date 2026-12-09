@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="编辑方法与资料核对规则 - 最新机场"
+  description="说明最新机场如何导入品牌资料、处理优惠码与价格冲突、固定榜单展示顺序以及维护年度更新记录。"
+>
+  <section class="section">
+    <div class="container policy-wrap" data-pagefind-body>
+      <h1>编辑方法与资料核对规则</h1>
+      <p class="policy-lead">为了避免信息滞后与口径混乱，本站所有品牌数据与教程均遵循以下统一的编辑流程。</p>
+
+      <h2>1. 单一数据源管理</h2>
+      <p>
+        全站 30 家机场的名称、开业时间、入门套餐、流量额度、优惠码与官网地址均集中存储在项目内统一数据结构中。首页、排行榜、套餐库、评测文与侧栏均读取同一数据源，确保不同页面不会出现自相矛盾的价格。
+      </p>
+
+      <h2>2. 冲突字段处理原则</h2>
+      <p>
+        当原始资料中出现优惠码大小写不一致、缺少明确付款周期（如仅给出入门总价）或链接参数特殊情况时，本站会在内部审计日志中单独记录，并在前台以“以官网结算页为准”或“周期以官网为准”等准确方式提示读者，不擅自补造或猜测。
+      </p>
+
+      <h2>3. 榜单顺序稳定性</h2>
+      <p>
+        编辑推荐前六位（快狸、极连云、光年梯、大佬云、光速云、暮光加速）按既定顺序展示；其余 24 家品牌在首次建库时完成一次固定排序并写入数据文件，不会在用户每次刷新页面时随机跳动。
+      </p>
+
+      <h2>4. 实质更新记录</h2>
+      <p>
+        仅当品牌套餐发生变化、新增客户端教程或完成年度资料复核时，才会更新对应页面的 <code>updatedAt</code> 日期并写入 <a href="/updates/">更新记录</a>。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap { max-width: 780px; line-height: 1.85; }
+  .policy-wrap h1 { font-size: 2rem; margin-bottom: 14px; }
+  .policy-wrap h2 { font-size: 1.3rem; margin-top: 2em; margin-bottom: 10px; }
+  .policy-lead { font-size: 1.05rem; color: var(--text-secondary); }
+</style>

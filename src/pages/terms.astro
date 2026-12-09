@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="使用条款 - 最新机场"
+  description="浏览和使用最新机场（zuixinjichang.blog）所提供的教程、品牌档案与参考信息的基本条款。"
+>
+  <section class="section">
+    <div class="container policy-wrap">
+      <h1>使用条款</h1>
+      <p class="policy-lead">访问或使用最新机场（<code>zuixinjichang.blog</code>）即表示您了解并同意以下使用原则。</p>
+
+      <h2>内容用途与合规提醒</h2>
+      <ul>
+        <li>本站提供的网络知识、客户端配置教程与服务商资料仅用于技术学习、跨境办公参考与信息整理。</li>
+        <li>请访问者在使用任何网络工具与服务时，严格遵守所在国家或地区的相关法律法规。</li>
+        <li>本站不提供任何代理节点、订阅链接托管或客户端安装包直接分发服务。</li>
+      </ul>
+
+      <h2>知识产权</h2>
+      <p>
+        本站原创编写的文章正文、排版设计、图表与品牌标识版权归最新机场所有；文中提及的第三方软件名称与平台商标（如 Clash Verge Rev、Shadowrocket、ChatGPT 等）均归其各自权利人所有。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap { max-width: 780px; line-height: 1.85; }
+  .policy-wrap h1 { font-size: 2rem; margin-bottom: 14px; }
+  .policy-wrap h2 { font-size: 1.3rem; margin-top: 2em; margin-bottom: 10px; }
+  .policy-lead { font-size: 1.05rem; color: var(--text-secondary); }
+  .policy-wrap ul { padding-left: 1.3em; display: grid; gap: 8px; }
+</style>

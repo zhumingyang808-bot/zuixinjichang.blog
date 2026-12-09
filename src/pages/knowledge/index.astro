@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft && (data.category === 'knowledge' || data.category === 'plans')));
+const title = '网络百科与套餐选购指南 - 最新机场';
+const description = '深入理解机场、梯子与 VPN 区别，IEPL/IPLC 专线原理、VLESS/Trojan/Hysteria 2 协议、流量倍率以及月付年付对比。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">网络百科 · {articles.length} 篇专题</span>
+        <h1 class="section-title">网络知识与套餐选购对比</h1>
+        <p class="section-desc">
+          系统讲解线路类型、传输协议、节点地区选择、流量倍率计算以及不同预算套餐的理性对比方法。
+        </p>
+      </div>
+
+      <div class="hub-grid">
+        {articles.map((post) => (
+          <a href={post.data.customPath} class="hub-card">
+            <span class="badge badge--blue">{post.data.categoryLabel}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <span class="hub-meta">核对日期：{post.data.updatedAt} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-card { padding: 22px; background: #FFFFFF; border: 1px solid var(--border-silver); border-radius: var(--radius-md); color: var(--text-primary); display: flex; flex-direction: column; gap: 10px; }
+  .hub-card:hover { border-color: var(--brand-blue); }
+  .hub-card h2 { margin: 0; font-size: 1.18rem; line-height: 1.35; }
+  .hub-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+  .hub-meta { font-size: 0.8125rem; font-weight: 600; color: var(--brand-blue); }
+</style>

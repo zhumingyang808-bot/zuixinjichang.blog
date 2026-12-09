@@ -1,0 +1,151 @@
+---
+import Logo from './Logo.astro';
+import { SITE_CONFIG, FOOTER_BOTTOM_LINKS } from '../data/site';
+---
+
+<footer class="site-footer" data-pagefind-ignore="all">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="返回最新机场首页">
+          <Logo size={36} />
+        </a>
+        <p class="footer-slogan">{SITE_CONFIG.slogan}</p>
+        <p class="footer-desc">
+          聚焦 2026–2027 年度机场推荐、梯子排行榜、真实套餐价格对比与 Clash / Shadowrocket 客户端教程，让每一次网络选择都有依据。
+        </p>
+        <p class="footer-contact">{SITE_CONFIG.contactNote}</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">核心导航</h2>
+        <ul class="footer-links">
+          <li><a href="/airport-recommend/">最新机场推荐</a></li>
+          <li><a href="/ladder-recommend/">梯子推荐</a></li>
+          <li><a href="/2026/">2026 年度专题</a></li>
+          <li><a href="/2027/">2027 选购前瞻</a></li>
+          <li><a href="/rankings/">机场排行榜</a></li>
+          <li><a href="/plans/">套餐价格库</a></li>
+          <li><a href="/reviews/">品牌评测</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">知识与服务</h2>
+        <ul class="footer-links">
+          <li><a href="/clients/">客户端教程</a></li>
+          <li><a href="/knowledge/">网络知识</a></li>
+          <li><a href="/troubleshooting/">故障排查</a></li>
+          <li><a href="/ai/">AI 网络专题</a></li>
+          <li><a href="/methodology/">编辑方法</a></li>
+          <li><a href="/updates/">内容更新</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <nav aria-label="页脚政策与地图链接" class="footer-policy-nav">
+        {FOOTER_BOTTOM_LINKS.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+      <p class="footer-copy">
+        © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.copyrightOwner} · 最近全站核对：{SITE_CONFIG.lastUpdated}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-silver);
+    padding-block: 48px 32px;
+    margin-top: 24px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border-silver);
+  }
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+    }
+  }
+  .footer-slogan {
+    margin: 14px 0 8px;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+  }
+  .footer-desc {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+  .footer-contact {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+  .footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .footer-links a:hover {
+    color: var(--brand-blue);
+  }
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (min-width: 900px) {
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .footer-policy-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .footer-policy-nav a {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .footer-policy-nav a:hover {
+    color: var(--brand-blue);
+  }
+  .footer-copy {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+</style>

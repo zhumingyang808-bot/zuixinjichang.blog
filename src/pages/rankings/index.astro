@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMark from '../../components/BrandMark.astro';
+import { BRANDS } from '../../data/brands/index';
+import { SITE_CONFIG } from '../../data/site';
+
+const title = '2026最新机场排行榜：30家品牌固定排序与套餐一览 - 最新机场';
+const description =
+  '查看最新机场整理的2026年度30家机场排行榜，包含快狸、极连云、光年梯、大佬云、光速云、暮光加速等品牌入门价格、流量额度、优惠码与官网入口。';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026最新机场排行榜',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: new URL(b.reviewSlug || `/brands/#${b.id}`, SITE_CONFIG.siteUrl).toString(),
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={itemListSchema}>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">全量榜单 · 共 {BRANDS.length} 家</span>
+        <h1 class="section-title">2026最新机场排行榜</h1>
+        <p class="section-desc">
+          本榜单基于站长实测与品牌原件核对整理，前六名编辑推荐顺序依次为快狸、极连云、光年梯、大佬云、光速云与暮光加速，第 7 至 30 名为建库时固定分配展示顺序。
+        </p>
+      </div>
+
+      <div class="rank-list" data-pagefind-body>
+        {BRANDS.map((brand) => {
+          const entry = brand.plans[0];
+          return (
+            <article class:list={['rank-row', { 'rank-row--top': brand.isTopSix }]} id={brand.id}>
+              <div class="rank-row__left">
+                <span class:list={['rank-num', { 'rank-num--top': brand.isTopSix }]}>
+                  {String(brand.rank).padStart(2, '0')}
+                </span>
+                <BrandMark name={brand.name} rank={brand.rank} size={40} />
+                <div>
+                  <div class="rank-title-wrap">
+                    <h2 class="rank-name">{brand.name}</h2>
+                    {brand.isTopSix && <span class="badge badge--blue">前六推荐</span>}
+                    {brand.foundedYear && <span class="badge">{brand.foundedYear}年</span>}
+                    {brand.promoCode && <span class="badge">优惠码 {brand.promoCode}</span>}
+                  </div>
+                  <p class="rank-summary">{brand.summary}</p>
+                </div>
+              </div>
+
+              <div class="rank-row__mid">
+                <div class="spec-item">
+                  <span class="spec-k">入门价格</span>
+                  <span class="spec-v">¥{entry?.priceCny ?? '--'}</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-k">周期与流量</span>
+                  <span class="spec-v">{entry?.trafficLabel ?? '--'}</span>
+                </div>
+              </div>
+
+              <div class="rank-row__right">
+                {brand.reviewSlug ? (
+                  <a href={brand.reviewSlug} class="btn btn-secondary">查看评测</a>
+                ) : (
+                  <a href={`/brands/#${brand.id}`} class="btn btn-secondary">品牌档案</a>
+                )}
+                <a
+                  href={brand.officialUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  前往官网
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rank-list {
+    display: grid;
+    gap: 12px;
+  }
+  .rank-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+  }
+  .rank-row--top {
+    border-color: #C8DDF7;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  }
+  @media (min-width: 920px) {
+    .rank-row {
+      grid-template-columns: 1.75fr 0.9fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+  }
+  .rank-row__left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .rank-num {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 28px;
+    padding-top: 6px;
+  }
+  .rank-num--top {
+    color: var(--brand-blue);
+  }
+  .rank-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .rank-name {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .rank-summary {
+    margin: 5px 0 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .rank-row__mid {
+    display: flex;
+    gap: 20px;
+  }
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .spec-k {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .spec-v {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .rank-row__right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

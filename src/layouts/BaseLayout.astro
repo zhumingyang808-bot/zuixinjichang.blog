@@ -1,0 +1,155 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+  pagefindIgnore = false,
+} = Astro.props;
+
+const envIndexable =
+  (typeof process !== 'undefined' && process.env?.PUBLIC_INDEXABLE === 'true') ||
+  import.meta.env.PUBLIC_INDEXABLE === 'true';
+
+const allowIndex = envIndexable && !noindex;
+const robotsContent = allowIndex ? 'index, follow' : 'noindex, nofollow';
+
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.siteUrl).toString();
+const ogImageUrl = new URL('/og-default.svg', SITE_CONFIG.siteUrl).toString();
+
+const baseSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.enName,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    logo: new URL('/favicon.svg', SITE_CONFIG.siteUrl).toString(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    name: SITE_CONFIG.name,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_CONFIG.siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS`} href="/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="sr-only" href="#main-content">跳至主要内容</a>
+    <Header />
+    <main id="main-content" {...(pagefindIgnore ? { 'data-pagefind-ignore': 'all' } : {})}>
+      <slot />
+    </main>
+    <Footer />
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="返回顶部"
+      hidden
+    >
+      ↑
+    </button>
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('back-to-top');
+        if (!btn) return;
+        const toggle = () => {
+          btn.hidden = window.scrollY < 480;
+        };
+        window.addEventListener('scroll', toggle, { passive: true });
+        btn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 40;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-silver);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-elevated);
+    transition: transform var(--dur-fast) var(--ease-tech), border-color var(--dur-fast) var(--ease-tech);
+  }
+  .back-to-top:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+  }
+</style>

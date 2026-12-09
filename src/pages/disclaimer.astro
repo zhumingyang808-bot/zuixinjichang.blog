@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="免责声明 - 最新机场"
+  description="关于最新机场站内价格变动、第三方服务稳定性、流媒体与 AI 解锁条件的免责说明。"
+>
+  <section class="section">
+    <div class="container policy-wrap">
+      <h1>免责声明</h1>
+      <p class="policy-lead">在参考本站信息做出购买或配置决策前，请留意以下客观限制。</p>
+
+      <h2>价格与服务变动</h2>
+      <ul>
+        <li>机场服务商可能随时调整套餐定价、流量配额、优惠码有效期、节点地区或付款方式。本站展示内容以核对日期当时的资料为准，实际购买前请务必以各品牌官网结算页显示为准。</li>
+        <li>网络加速效果受用户所在城市、宽带运营商（电信/联通/移动）、本地路由器环境及晚高峰时段影响，任何套餐均无法保证在所有网络环境下达到一致速率。</li>
+        <li>AI 工具与流媒体平台的地区限制策略由第三方平台动态控制，本站不对任何服务商的长期解锁状态作出永久性承诺。</li>
+      </ul>
+
+      <h2>交易安全提示</h2>
+      <p>
+        本站不代收任何费用，不参与任何服务商的订单结算或售后处理。首次尝试任何新品牌时，建议优先选择月付方案以控制试错成本。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap { max-width: 780px; line-height: 1.85; }
+  .policy-wrap h1 { font-size: 2rem; margin-bottom: 14px; }
+  .policy-wrap h2 { font-size: 1.3rem; margin-top: 2em; margin-bottom: 10px; }
+  .policy-lead { font-size: 1.05rem; color: var(--text-secondary); }
+  .policy-wrap ul { padding-left: 1.3em; display: grid; gap: 8px; }
+</style>

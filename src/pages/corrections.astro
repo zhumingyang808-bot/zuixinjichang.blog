@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="内容纠错与资料更新反馈 - 最新机场"
+  description="如发现最新机场站内的品牌价格、优惠码、官网链接或教程步骤存在过时或错误，了解如何提交核实与修正。"
+>
+  <section class="section">
+    <div class="container policy-wrap" data-pagefind-body>
+      <h1>内容纠错与资料更新反馈</h1>
+      <p class="policy-lead">
+        机场行业套餐与客户端版本更新较快。如果您在阅读过程中发现以下问题，欢迎按照核对清单整理信息并反馈给我们。
+      </p>
+
+      <h2>优先受理的纠错类型</h2>
+      <ul>
+        <li><strong>套餐价格或流量变动</strong>：某品牌官网已下架或调整入门月付/年付/一次性套餐金额。</li>
+        <li><strong>优惠码失效</strong>：页面标注的优惠码在官网结账时提示无效或已过期。</li>
+        <li><strong>官网入口跳转异常</strong>：原始官网链接无法打开、证书错误或域名已变更。</li>
+        <li><strong>客户端操作过时</strong>：Clash Verge Rev、Shadowrocket 等软件新版界面路径发生变化。</li>
+      </ul>
+
+      <h2>核实与处理流程</h2>
+      <p>
+        收到反馈后，编辑团队将在核对原始品牌入口与实际页面信息后更新统一数据源，并在 <a href="/updates/">实质更新记录</a> 中同步标注修订日期。对于暂无法确认的字段，我们会先在页面中缩小断言范围或撤下过时说明。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-wrap { max-width: 780px; line-height: 1.85; }
+  .policy-wrap h1 { font-size: 2rem; margin-bottom: 14px; }
+  .policy-wrap h2 { font-size: 1.3rem; margin-top: 2em; margin-bottom: 10px; }
+  .policy-lead { font-size: 1.05rem; color: var(--text-secondary); }
+  .policy-wrap ul { padding-left: 1.3em; display: grid; gap: 8px; }
+</style>

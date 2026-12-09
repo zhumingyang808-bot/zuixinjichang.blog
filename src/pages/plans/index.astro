@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_PLANS } from '../../data/brands/index';
+
+const title = '机场套餐价格库：月付、年付、一次性永久包同口径对比 - 最新机场';
+const description =
+  '汇总最新机场 30 家品牌的月付、年付与一次性不限时套餐价格、流量额度、优惠码及单位流量参考成本，同口径固定展示。';
+
+const monthlyPlans = ALL_PLANS.filter((p) => p.cycle === 'monthly');
+const annualPlans = ALL_PLANS.filter((p) => p.cycle === 'annual');
+const onetimePlans = ALL_PLANS.filter((p) => p.cycle === 'onetime');
+const otherPlans = ALL_PLANS.filter((p) => p.cycle === 'unknown');
+
+const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0);
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container" data-pagefind-body>
+      <div class="section-header">
+        <span class="section-eyebrow">套餐价格库</span>
+        <h1 class="section-title">机场套餐价格库（同口径分类展示）</h1>
+        <p class="section-desc">
+          严格按「月付 → 年付 → 一次性」固定顺序呈现全部有效套餐。不同周期不可直接混排，年付缺总额时不反推，不限时总量不写成月流量。
+        </p>
+      </div>
+
+      <div class="quick-jump">
+        <a href="#monthly" class="btn btn-secondary">月付套餐 ({monthlyPlans.length})</a>
+        <a href="#annual" class="btn btn-secondary">年付套餐 ({annualPlans.length})</a>
+        <a href="#onetime" class="btn btn-secondary">一次性不限时 ({onetimePlans.length})</a>
+        <a href="#chart" class="btn btn-ghost">查看月付流量对比图 ↓</a>
+      </div>
+
+      <h2 id="monthly" class="group-heading">一、月付套餐（按固定品牌顺序）</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付金额</th>
+              <th>月流量</th>
+              <th>约合每GB</th>
+              <th>优惠码</th>
+              <th>官网</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyPlans.map((p) => {
+              const perGb = p.trafficGb ? `¥${(p.priceCny / p.trafficGb).toFixed(3)}` : '以官网为准';
+              return (
+                <tr>
+                  <td>#{p.brandRank}</td>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.name}</td>
+                  <td><strong>¥{p.priceCny}</strong></td>
+                  <td>{p.trafficLabel}</td>
+                  <td>{perGb}</td>
+                  <td>{p.promoCode ? <code>{p.promoCode}</code> : '暂无'}</td>
+                  <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="annual" class="group-heading">二、年付套餐</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>原件金额口径</th>
+              <th>流量额度</th>
+              <th>说明</th>
+              <th>官网</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualPlans.map((p) => (
+              <tr>
+                <td>#{p.brandRank}</td>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.name}</td>
+                <td><strong>¥{p.priceCny}</strong></td>
+                <td>{p.trafficLabel}</td>
+                <td>{p.note || '年付周期以官网结算页为准'}</td>
+                <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="onetime" class="group-heading">三、一次性不限时套餐</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>一次性总额</th>
+              <th>总流量</th>
+              <th>约合每GB</th>
+              <th>官网</th>
+            </tr>
+          </thead>
+          <tbody>
+            {onetimePlans.map((p) => {
+              const perGb = p.trafficGb ? `¥${(p.priceCny / p.trafficGb).toFixed(3)}` : '--';
+              return (
+                <tr>
+                  <td>#{p.brandRank}</td>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.name}</td>
+                  <td><strong>¥{p.priceCny}</strong></td>
+                  <td>{p.trafficLabel}</td>
+                  <td>{perGb}</td>
+                  <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {otherPlans.length > 0 && (
+        <>
+          <h2 class="group-heading">四、周期需在官网核对的入门方案</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>品牌</th>
+                  <th>方案</th>
+                  <th>参考金额</th>
+                  <th>说明</th>
+                  <th>官网</th>
+                </tr>
+              </thead>
+              <tbody>
+                {otherPlans.map((p) => (
+                  <tr>
+                    <td>#{p.brandRank}</td>
+                    <td><strong>{p.brandName}</strong></td>
+                    <td>{p.name}</td>
+                    <td><strong>¥{p.priceCny} 起</strong></td>
+                    <td>原件未标注具体重置周期与流量，请于官网核实</td>
+                    <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <section id="chart" class="chart-box">
+        <h2>同口径月付套餐：价格与月流量可视化对比</h2>
+        <p class="chart-desc">以下仅统计已明确标出月付金额与月度 GB 配额的套餐（共 {monthlyWithGb.length} 项），条形宽度表示月流量配额。</p>
+        <div class="bar-chart">
+          {monthlyWithGb.slice(0, 14).map((p) => {
+            const pct = Math.min(100, Math.round(((p.trafficGb || 0) / 200) * 100));
+            return (
+              <div class="bar-row">
+                <div class="bar-label">{p.brandName}</div>
+                <div class="bar-track">
+                  <div class="bar-fill" style={`width:${pct}%`}></div>
+                </div>
+                <div class="bar-val">¥{p.priceCny} / {p.trafficGb}GB</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quick-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .group-heading {
+    margin: 34px 0 14px;
+    font-size: 1.35rem;
+  }
+  .chart-box {
+    margin-top: 44px;
+    padding: 24px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-lg);
+  }
+  .chart-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+  }
+  .chart-desc {
+    margin: 0 0 20px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .bar-chart {
+    display: grid;
+    gap: 10px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 120px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 540px) {
+    .bar-row {
+      grid-template-columns: 80px 1fr 98px;
+      font-size: 0.78rem;
+      gap: 8px;
+    }
+  }
+  .bar-label {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-track {
+    height: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-silver);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0057B8, #2B8CFF);
+    border-radius: 9999px;
+  }
+  .bar-val {
+    text-align: right;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+</style>

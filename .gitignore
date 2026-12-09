@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-prod/
+.astro/
+.internal/
+.env
+.env.*
+*.log

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMark from '../../components/BrandMark.astro';
+import { BRANDS } from '../../data/brands/index';
+
+const title = '全部机场品牌名录（30家完整档案与官网入口） - 最新机场';
+const description =
+  '完整收录 30 家机场品牌档案，提供开业时间、入门套餐价格、流量额度、优惠码及官网直达入口，支持按品牌名称快速检索。';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">品牌档案库 · {BRANDS.length} 家</span>
+        <h1 class="section-title">全部机场品牌名录</h1>
+        <p class="section-desc">
+          以下档案按站长实测原件逐项去重整理，完整保留原始官网入口与优惠码信息。点击品牌名称可前往深度评测或官网主页。
+        </p>
+      </div>
+
+      <div class="brands-grid" data-pagefind-body>
+        {BRANDS.map((b) => (
+          <article class="brand-card" id={b.id}>
+            <div class="brand-card__head">
+              <BrandMark name={b.name} rank={b.rank} size={38} />
+              <div>
+                <div class="brand-card__title-row">
+                  <h2>{b.name}</h2>
+                  <span class="badge">#{b.rank}</span>
+                </div>
+                {b.foundedYear && <span class="brand-card__year">开业时间：{b.foundedYear}</span>}
+              </div>
+            </div>
+
+            <p class="brand-card__desc">{b.summary}</p>
+
+            <div class="brand-card__plans">
+              {b.plans.map((p) => (
+                <div class="brand-plan-pill">
+                  <span>{p.name}</span>
+                  <strong>¥{p.priceCny} / {p.trafficLabel}</strong>
+                </div>
+              ))}
+            </div>
+
+            <div class="brand-card__meta">
+              <span>优惠码：{b.promoCode ? <code>{b.promoCode}</code> : '暂无'}</span>
+              <span>复核：{b.reviewedAt}</span>
+            </div>
+
+            {b.promoNote && <p class="brand-card__note">{b.promoNote}</p>}
+
+            <div class="brand-card__actions">
+              {b.reviewSlug && (
+                <a href={b.reviewSlug} class="btn btn-secondary">阅读评测</a>
+              )}
+              <a
+                href={b.officialUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-primary"
+              >
+                访问品牌主页
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    .brands-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1120px) {
+    .brands-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .brand-card {
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brand-card__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-card__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-card__title-row h2 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .brand-card__year {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .brand-card__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .brand-card__plans {
+    display: grid;
+    gap: 6px;
+  }
+  .brand-plan-pill {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+  }
+  .brand-card__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+  .brand-card__note {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .brand-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+</style>

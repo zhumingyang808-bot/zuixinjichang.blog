@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '站内搜索 - 最新机场';
+const description = '检索最新机场站内的品牌评测、套餐价格、2026/2027年度指南、Clash/Shadowrocket 客户端教程与故障排查文章。';
+
+const hotQueries = [
+  '最新机场',
+  '2026机场推荐',
+  '2027机场推荐',
+  '梯子推荐',
+  '快狸',
+  '极连云',
+  '光年梯',
+  '不限时套餐',
+  'Clash',
+  'Shadowrocket',
+  'ChatGPT',
+  '节点超时',
+];
+---
+
+<BaseLayout title={title} description={description} noindex={true} pagefindIgnore={true}>
+  <section class="section">
+    <div class="container search-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Pagefind 全文检索</span>
+        <h1 class="section-title">站内搜索</h1>
+        <p class="section-desc">
+          支持中文品牌名、套餐周期、客户端名称与常见报错关键词检索。
+        </p>
+      </div>
+
+      <div class="hot-queries">
+        <span class="hot-label">常用检索词：</span>
+        {hotQueries.map((q) => (
+          <button type="button" class="hot-chip" data-search-chip={q}>{q}</button>
+        ))}
+      </div>
+
+      <div id="search" class="pagefind-host"></div>
+      <p id="search-fallback" class="search-fallback" hidden>
+        当前为开发模式或索引尚未生成。请运行完整构建（<code>npm run build</code>）后在静态预览中体验 Pagefind 搜索。
+      </p>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (() => {
+      const host = document.getElementById('search');
+      const fallback = document.getElementById('search-fallback');
+      if (typeof window.PagefindUI !== 'function') {
+        if (fallback) fallback.hidden = false;
+        return;
+      }
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入机场名称、套餐、Clash、节点超时...',
+          clear_search: '清空',
+          zero_results: '未找到与 “[SEARCH_TERM]” 相关的结果',
+          many_results: '找到 [COUNT] 条相关结果',
+          one_result: '找到 1 条相关结果',
+          searching: '正在搜索...',
+        },
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      const setQuery = (q) => {
+        const input = host?.querySelector('input');
+        if (input) {
+          input.value = q;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      };
+      if (initialQ) setTimeout(() => setQuery(initialQ), 120);
+
+      document.querySelectorAll('[data-search-chip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-search-chip');
+          if (q) setQuery(q);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .search-container {
+    max-width: 900px;
+  }
+  .hot-queries {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .hot-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .hot-chip {
+    min-height: 34px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-silver);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+  .hot-chip:hover {
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
+  }
+  .pagefind-host {
+    min-height: 260px;
+  }
+  .search-fallback {
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+  }
+</style>
