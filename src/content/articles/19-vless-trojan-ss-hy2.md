@@ -5,7 +5,7 @@ category: "knowledge"
 categoryLabel: "协议对比"
 customPath: "/knowledge/vless-trojan-ss-hy2/"
 publishedAt: "2026-12-09"
-updatedAt: "2026-12-09"
+updatedAt: "2026-12-22"
 directAnswer: "Shadowsocks 历史最久、设备兼容性广且常用于专线封装；Trojan 与 VLESS（特别是配合 TLS/Reality）伪装性强、适合日常主力稳定连接；Hysteria 2 基于 QUIC/UDP，在弱网和高丢包环境下提速明显，但部分运营商或校园网会对 UDP 限速。日常使用优先选择支持 VLESS 与 Trojan 的机场，并确保客户端已升级至 Mihomo 或 Shadowrocket。"
 targetWords: 2400
 featured: false
@@ -42,7 +42,7 @@ faq:
 在 IEPL/IPLC 专线架构下，数据包从国内入口到海外落地走的是运营商私有内网通道，**本身就不需要面对复杂的公网特征检测**。因此，许多专线机场会优先采用加解密开销极低的 **Shadowsocks** 或 **VLESS**（例如快狸、唯兔云均明确采用 VLESS 协议）。这样既能把服务器的 CPU 算力留给高并发吞吐，也能在手机端实现更省电的连接。
 
 ### 2.2 公网中转与直连为什么偏爱 VLESS 与 Trojan？
-在公网传输环境下，流量必须经过公共国际出口网关。**Trojan** 和 **VLESS（尤其是 VLESS + Reality）** 能够把代理连接伪装成完全正常的 HTTPS 访问网站行为，在常规公网中转与直连场景下具有更强的抗干扰与隐蔽能力。
+在公网传输环境下，流量必须经过公共国际出口网关。**Trojan** 和 <strong>VLESS（尤其是 VLESS + Reality）</strong> 能够把代理连接伪装成完全正常的 HTTPS 访问网站行为，在常规公网中转与直连场景下具有更强的抗干扰与隐蔽能力。
 
 ### 2.3 Hysteria 2 的“双刃剑”效应
 Hysteria 2 基于 Google 推动的 QUIC（UDP）协议，并针对高丢包跨境线路重写了拥塞控制算法。当某条普通直连线路因为晚高峰丢包导致 TCP 速度跌到几百 KB/s 时，Hysteria 2 往往依然能跑出几十 Mbps 的惊人带宽。
@@ -51,7 +51,7 @@ Hysteria 2 基于 Google 推动的 QUIC（UDP）协议，并针对高丢包跨�
 
 ## 三、普通用户的选协议实战口诀
 
-1. **优先升级客户端，别被老内核拖累**：无论你最终买哪家机场，先把桌面端换到 **Clash Verge Rev（Mihomo 内核）**，安卓换到 **FlClash / sing-box**，iPhone 保持最新版 **Shadowrocket**，就能一次性解锁全部四种协议。
+1. **优先升级客户端，别被老内核拖累**：无论你最终买哪家机场，先把桌面端换到 <strong>Clash Verge Rev（Mihomo 内核）</strong>，安卓换到 **FlClash / sing-box**，iPhone 保持最新版 **Shadowrocket**，就能一次性解锁全部四种协议。
 2. **日常办公与主力连接**：首选 **VLESS** 或 **Trojan** 节点，稳定性与全天候兼容度最好。
 3. **遇到特定网络卡顿再试 Hy2**：如果常规 TCP 节点在直连或某些冷门地区加载缓慢，且你当前宽带不限制 UDP，可以切到 **Hysteria 2** 节点对比实际视频起播速度。
 
@@ -74,11 +74,11 @@ Hysteria 2 基于 Google 推动的 QUIC（UDP）协议，并针对高丢包跨�
 很多新手在导入订阅时报错，往往不是机场节点坏了，而是本地软件的内核版本不支持对应协议。对照下表检查一次即可避免踩坑：
 - **Shadowsocks (SS)**：支持度最广，Clash Verge Rev、Shadowrocket、FlClash、sing-box 及几乎所有老款客户端都能识别；但需要注意部分机场使用的 SS-2022 新加密方式仍需较新内核支持；
 - **Trojan**：需支持 TLS 的现代内核（Clash Verge Rev、FlClash、Shadowrocket 均完美支持）；
-- **VLESS（含 Reality）**：**必须使用 Mihomo 内核（Clash Verge Rev / FlClash）、Xray 内核、sing-box 或新版 Shadowrocket**，早已停更的原版 Clash for Windows / Clash for Android 无法解析；
+- <strong>VLESS（含 Reality）</strong>：**必须使用 Mihomo 内核（Clash Verge Rev / FlClash）、Xray 内核、sing-box 或新版 Shadowrocket**，早已停更的原版 Clash for Windows / Clash for Android 无法解析；
 - **Hysteria 2 (Hy2)**：同样必须使用较新版本的 Mihomo、sing-box 或 Shadowrocket 才能正常导入和测速。
 
 ## 七、协议演进对机场选购与多设备使用的实际影响
 
-对于普通消费者而言，协议之争的最终落脚点其实很简单：**选择同时支持现代主流协议且与开源客户端生态高度兼容的服务商**。在 2026 年的环境下，像快狸、唯兔云等明确标注支持 VLESS 协议的机场，配合 Clash Verge Rev、FlClash 与 Shadowrocket，已经能够满足绝大部分跨平台场景。无论你手头是 Windows 笔记本、MacBook、iPhone 还是安卓平板，只要提前把客户端升级到支持 Mihomo 与最新协议栈的版本，并在遇到局部 UDP 限速时灵活切换回 TCP 协议的 VLESS/Trojan 节点，就能长期保持稳定顺畅的跨境网络体验。平时还可以收藏一两个同地区的备用节点编号，遇到个别节点维护时瞬间切换即可。此外，在选购新机场前先看一眼其官网说明是否明确支持 VLESS 或 Trojan 等主流协议，也能有效避免后续客户端升级后出现订阅不兼容的麻烦，让你的跨设备网络配置更具长期延续性。同时建议在本地保留 Clash Verge Rev 或 Shadowrocket 的最新稳定版，以便随时兼容服务端新增的传输特性，在遇到企业内网、校园网或移动宽带限制时从容切换。理解协议差异的核心意义，在于遇到特定网络环境阻断或限速时，能迅速在客户端里切到更契合当前网络的一类节点，而不必盲目重装软件或反复退款换机场。例如在校园网或酒店 Wi-Fi 出现 UDP 断流时，从 Hysteria 2 顺手切回 VLESS 或 Trojan TCP 节点往往能立刻恢复网页打开与视频播放。把客户端更新到支持全部主流现代协议的开源版本，就是确保协议切换随时有效的最佳前提。切记不要继续停留在早已停止维护的老旧客户端分支上，否则即使机场后端提供了更抗干扰的新协议节点，你的本地设备也无法识别并利用。
+对于普通消费者而言，协议之争的最终落脚点其实很简单：**选择同时支持现代主流协议且与开源客户端生态高度兼容的服务商**。在 2026 年的环境下，选择明确支持现代协议且与你常用客户端匹配的方案（如支持通用订阅的机场搭配 Clash Verge Rev / FlClash / Shadowrocket，或选用快狸、乌龟加速这类自带专用客户端的方案），已经能够满足绝大部分跨平台场景。无论你手头是 Windows 笔记本、MacBook、iPhone 还是安卓平板，只要提前把客户端升级到支持 Mihomo 与最新协议栈的版本，并在遇到局部 UDP 限速时灵活切换回 TCP 协议的 VLESS/Trojan 节点，就能长期保持稳定顺畅的跨境网络体验。平时还可以收藏一两个同地区的备用节点编号，遇到个别节点维护时瞬间切换即可。此外，在选购新机场前先看一眼其官网说明是否明确支持 VLESS 或 Trojan 等主流协议，也能有效避免后续客户端升级后出现订阅不兼容的麻烦，让你的跨设备网络配置更具长期延续性。同时建议在本地保留 Clash Verge Rev 或 Shadowrocket 的最新稳定版，以便随时兼容服务端新增的传输特性，在遇到企业内网、校园网或移动宽带限制时从容切换。理解协议差异的核心意义，在于遇到特定网络环境阻断或限速时，能迅速在客户端里切到更契合当前网络的一类节点，而不必盲目重装软件或反复退款换机场。例如在校园网或酒店 Wi-Fi 出现 UDP 断流时，从 Hysteria 2 顺手切回 VLESS 或 Trojan TCP 节点往往能立刻恢复网页打开与视频播放。把客户端更新到支持全部主流现代协议的开源版本，就是确保协议切换随时有效的最佳前提。切记不要继续停留在早已停止维护的老旧客户端分支上，否则即使机场后端提供了更抗干扰的新协议节点，你的本地设备也无法识别并利用。
 
 如果你发现切换协议后仍无法连接，可以对照 [机场节点全部超时怎么办？完整排查步骤](/troubleshooting/all-nodes-timeout/) 逐一核查系统时间与本地订阅配置。

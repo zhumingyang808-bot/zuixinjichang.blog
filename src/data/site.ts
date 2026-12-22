@@ -17,10 +17,10 @@ export const SITE_CONFIG = {
   heroLead:
     '从月付套餐、节点线路到客户端兼容性，快速了解不同机场的实际差异。查看年度推荐、品牌评测与最新套餐资料，找到适合日常使用、AI工具和海外网络需求的梯子。',
   language: 'zh-CN',
-  contactNote: '内容纠错与资料反馈：请通过站内「内容纠错」页面提交修正建议。',
+  contactNote: '内容纠错与资料核对规则：请参阅站内「内容纠错」页面了解核实与修订流程。',
   copyrightOwner: '最新机场 ZuiXinJiChang',
   copyrightYear: '2026',
-  lastUpdated: '2026-12-09',
+  lastUpdated: '2026-12-22',
 };
 
 export interface NavSubItem {
@@ -55,12 +55,12 @@ export const MAIN_NAV: NavItem[] = [
     id: 'rankings',
     label: '机场排行',
     href: '/rankings/',
-    summary: '基于站长实测与固定规则的品牌榜单',
+    summary: '基于品牌公开资料与固定规则的 31 家榜单',
     children: [
-      { label: '综合机场排行榜', href: '/rankings/', desc: '前六固定排序与全量品牌名录' },
+      { label: '综合机场排行榜', href: '/rankings/', desc: '重点推荐固定排序与全量品牌名录' },
+      { label: 'Clash 机场推荐', href: '/articles/clash-airport-recommend/', desc: '兼容性核查表与专用客户端对比' },
       { label: '高性价比机场', href: '/articles/cost-effective-airports/', desc: '月费与每GB成本横向对比' },
       { label: '不限时机场', href: '/articles/unlimited-time-airports/', desc: '一次性永久流量包选购指南' },
-      { label: '专线机场', href: '/knowledge/iepl-iplc-transit-direct/', desc: 'IEPL、IPLC 与普通中转区别' },
       { label: '稳定机场选购', href: '/articles/stable-airport-guide/', desc: '晚高峰与三网运营商判断方法' },
     ],
   },
@@ -68,11 +68,11 @@ export const MAIN_NAV: NavItem[] = [
     id: 'plans',
     label: '套餐价格',
     href: '/plans/',
-    summary: '月付、年付、一次性套餐同口径静态对照',
+    summary: '月付、年付、一次性与历史价格变动对照',
     children: [
-      { label: '全部套餐价格库', href: '/plans/', desc: '按周期分类的透明价表' },
+      { label: '全部套餐价格库', href: '/plans/', desc: '按周期分类的透明价表与价格变动' },
       { label: '月付套餐对比', href: '/plans/#monthly', desc: '低门槛灵活月付方案一览' },
-      { label: '年付套餐对比', href: '/plans/#annual', desc: '轻量年付实际总额与月均折算' },
+      { label: '年付套餐对比', href: '/plans/#annual', desc: '年付实际总额与月均折算' },
       { label: '一次性不限时套餐', href: '/plans/#onetime', desc: '按量付费永久包汇总' },
       { label: '流量选择指南', href: '/articles/traffic-usage-100g-200g-500g/', desc: '100GB / 200GB / 500GB 够用多久' },
     ],
@@ -81,9 +81,10 @@ export const MAIN_NAV: NavItem[] = [
     id: 'reviews',
     label: '品牌评测',
     href: '/reviews/',
-    summary: '前六重点品牌深度评测与 31 家完整名录',
+    summary: '重点推荐品牌深度评测与 31 家完整名录',
     children: [
-      { label: '快狸机场评测', href: '/reviews/kuaili/', desc: '第一顺位 · 小狸月付/年付与不限时包' },
+      { label: '乌龟加速评测', href: '/reviews/wuguijiasu/', desc: '第一顺位 · 三网优化+动态家宽与专属多端' },
+      { label: '快狸机场评测', href: '/reviews/kuaili/', desc: '第二顺位 · 最新15元报价核对与专用客户端' },
       { label: '极连云机场评测', href: '/reviews/jilianyun/', desc: '18元/月100G 入门套餐成本分析' },
       { label: '光年梯机场评测', href: '/reviews/guangnianti/', desc: '18元/月110G 与优惠码核实' },
       { label: '大佬云机场评测', href: '/reviews/dalaoyun/', desc: '19.9元入门门槛与使用注意事项' },
@@ -96,13 +97,14 @@ export const MAIN_NAV: NavItem[] = [
     id: 'clients',
     label: '客户端',
     href: '/clients/',
-    summary: '主流开源与跨平台代理客户端安装配置',
+    summary: '主流开源客户端与自带专用客户端配置指南',
     children: [
+      { label: 'Clash 机场推荐', href: '/articles/clash-airport-recommend/', desc: '兼容性核查表与选购对照' },
+      { label: '自带客户端机场指南', href: '/articles/dedicated-client-airports/', desc: '专用客户端四端安装与使用说明' },
       { label: 'Clash Verge Rev', href: '/clients/clash-verge-rev/', desc: '桌面端订阅导入、更新与代理模式' },
       { label: 'Shadowrocket', href: '/clients/shadowrocket-guide/', desc: 'iPhone / iPad 小火箭订阅与管理' },
       { label: 'Android 客户端', href: '/clients/android-clients/', desc: '安卓设备客户端选择与导入' },
       { label: 'Mihomo 核心基础', href: '/clients/mihomo-clash-guide/', desc: 'Mihomo 与 Clash 生态关系解析' },
-      { label: '代理模式与 TUN', href: '/clients/system-proxy-rule-tun/', desc: '系统代理、规则模式与 TUN 选择' },
     ],
   },
   {

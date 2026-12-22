@@ -1,5 +1,6 @@
 ---
 // Original 3D-style Silver Folded Orbit & Blue High-Speed Connection Visual
+// Optimized for zero CPU filter repaint on mobile (layered vector shadows instead of feDropShadow)
 ---
 
 <div class="hero-stage" aria-hidden="true">
@@ -31,9 +32,6 @@
         <stop offset="50%" stop-color="#0066CC" stop-opacity="0.95" />
         <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3" />
       </linearGradient>
-      <filter id="softDrop" x="-10%" y="-10%" width="120%" height="130%">
-        <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#15171B" flood-opacity="0.07" />
-      </filter>
     </defs>
 
     <!-- Subtle spatial grid lines -->
@@ -44,13 +42,21 @@
       <line x1="900" y1="30" x2="900" y2="290" />
     </g>
 
+    <!-- Lightweight vector soft shadow for back orbit -->
+    <path
+      d="M70 242 C 260 262, 390 82, 610 107 C 830 132, 930 267, 1130 167"
+      stroke="#15171B"
+      stroke-opacity="0.045"
+      stroke-width="38"
+      stroke-linecap="round"
+    />
+
     <!-- Back folded metallic orbit -->
     <path
       d="M70 230 C 260 250, 390 70, 610 95 C 830 120, 930 255, 1130 155"
       stroke="url(#silverRibbonB)"
       stroke-width="34"
       stroke-linecap="round"
-      filter="url(#softDrop)"
     />
 
     <!-- Translucent geometric glass facets -->
@@ -75,13 +81,21 @@
       opacity="0.85"
     />
 
+    <!-- Lightweight vector soft shadow for primary track -->
+    <path
+      d="M80 197 C 290 92, 460 262, 645 160 C 820 64, 950 152, 1125 108"
+      stroke="#15171B"
+      stroke-opacity="0.055"
+      stroke-width="30"
+      stroke-linecap="round"
+    />
+
     <!-- Primary silver folded track -->
     <path
       d="M80 185 C 290 80, 460 250, 645 148 C 820 52, 950 140, 1125 96"
       stroke="url(#silverRibbonA)"
       stroke-width="26"
       stroke-linecap="round"
-      filter="url(#softDrop)"
     />
 
     <!-- Metallic specular highlight edge -->
@@ -100,7 +114,6 @@
       stroke="url(#blueSignal)"
       stroke-width="4"
       stroke-linecap="round"
-      stroke-dasharray="180 900"
     />
 
     <!-- Node connection anchors -->
@@ -123,6 +136,7 @@
     border: 1px solid var(--border-silver);
     box-shadow: var(--shadow-metal);
     overflow: hidden;
+    contain: layout paint;
   }
   .hero-orbit-svg {
     width: 100%;
@@ -130,26 +144,32 @@
     aspect-ratio: 1200 / 320;
   }
   .blue-flow-path {
-    animation: orbitPulse 6s linear infinite;
+    animation: orbitGlow 4.5s ease-in-out infinite;
+    will-change: opacity;
   }
-  @keyframes orbitPulse {
-    0% {
-      stroke-dashoffset: 1080;
+  @keyframes orbitGlow {
+    0%, 100% {
+      opacity: 0.72;
     }
-    100% {
-      stroke-dashoffset: 0;
+    50% {
+      opacity: 1;
     }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     .hero-stage {
       margin-top: 16px;
       border-radius: var(--radius-md);
+      box-shadow: 0 4px 14px rgba(21, 23, 27, 0.04);
+    }
+    .blue-flow-path {
+      animation: none;
+      opacity: 0.9;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .blue-flow-path {
       animation: none;
-      stroke-dasharray: none;
+      opacity: 0.9;
     }
   }
 </style>

@@ -7,10 +7,10 @@ import { EDITORIAL_YEARS } from '../data/editorial-years';
 import { TOP_SIX_BRANDS, ALL_PLANS } from '../data/brands/index';
 import { UPDATE_RECORDS } from '../data/updates/index';
 
-const kuaili = TOP_SIX_BRANDS[0];
-const otherTopFive = TOP_SIX_BRANDS.slice(1);
+const topOne = TOP_SIX_BRANDS[0];
+const otherTopBrands = TOP_SIX_BRANDS.slice(1);
 
-const monthlyPlans = ALL_PLANS.filter((p) => p.cycle === 'monthly').slice(0, 10);
+const monthlyPlans = ALL_PLANS.filter((p) => p.cycle === 'monthly').slice(0, 12);
 const annualPlans = ALL_PLANS.filter((p) => p.cycle === 'annual');
 const onetimePlans = ALL_PLANS.filter((p) => p.cycle === 'onetime');
 
@@ -28,7 +28,7 @@ const scenarios = [
 const homeFaqs = [
   {
     q: '2026年有哪些机场值得了解？',
-    a: '在本站 2026 年 12 月最新核对的 30 家品牌档案中，编辑推荐前六位依次为快狸（12元/月100GB起，支持IEPL专线与不限设备）、极连云（18元/月100GB）、光年梯（18元/月110GB）、大佬云（19.9元起）、光速云（17元/月110GB及147元永久包）与暮光加速（20元/月起）。',
+    a: '在本站 2026 年 12 月最新核对的 31 家品牌公开资料中，重点推荐顺位依次为乌龟加速（Mini 28.8元/200GB起，三网优化+动态家宽与专属多端客户端）、快狸（最新确认入门报价 15 元起，流量与周期以官网结算页为准，采用 Win/Mac/Android 自研端与 iOS Nextin）、极连云（18元/月100GB）、光年梯（18元/月110GB）、大佬云（19.9元起）、光速云（17元/月110GB及147元永久包）与暮光加速（20元/月起）。',
     href: '/2026/',
     linkText: '查看 2026 年度机场专题',
   },
@@ -58,13 +58,13 @@ const homeFaqs = [
   },
   {
     q: '月付机场和年付机场怎么选？',
-    a: '月付灵活性最高，试错成本低（通常 12–25 元/月）；年付折算月均更省，但需要承担更长的服务周期锁定风险。未长期使用过的品牌建议先月付 1–2 个周期。',
+    a: '月付灵活性最高，试错成本低（主流入门多在 15–29 元/月）；年付折算月均更省，但需要承担更长的服务周期锁定风险。未长期使用过的品牌建议先月付 1–2 个周期，并在官网核实年付实际总额与重置规则。',
     href: '/articles/monthly-vs-annual-airports/',
     linkText: '月付与年付成本对比',
   },
   {
     q: '不限时流量套餐适合哪些用户？',
-    a: '不限时一次性套餐（如快狸 99元/100GB、灵猫 100元/100GB、光速云 147元/247GB、U1S1 168元/288GB）适合每月仅需几 GB 的轻度查阅用户，或作为主力月付之外的应急备用线路。',
+    a: '不限时一次性套餐（如灵猫 100元/100GB、光速云 147元/247GB、U1S1 168元/288GB，以及部分品牌官网不定期上架的按量包）适合每月仅需几 GB 的轻度查阅用户，或作为主力月付之外的应急备用线路。',
     href: '/articles/unlimited-time-airports/',
     linkText: '查看不限时机场选购指南',
   },
@@ -76,15 +76,15 @@ const homeFaqs = [
   },
   {
     q: 'Clash可以使用哪些机场订阅？',
-    a: '目前绝大多数主流机场均提供 Clash / Mihomo 通用订阅链接。桌面端推荐使用维护活跃的 Clash Verge Rev，导入订阅地址后即可在规则模式或 TUN 模式下分流使用。',
+    a: '选购前需先确认服务商是否提供标准 Clash / Mihomo 通用订阅链接。部分品牌（如乌龟加速、快狸）主打自研或配套专用客户端以降低配置门槛，不依赖手动导入第三方订阅；若你习惯使用 Clash Verge Rev，请查阅本站 Clash 兼容性核查表。',
     href: '/articles/clash-airport-recommend/',
-    linkText: '查看 Clash 机场推荐与兼容指南',
+    linkText: '查看 Clash 机场推荐与兼容核查表',
   },
   {
     q: 'iPhone使用机场需要什么客户端？',
-    a: 'iOS 端最常用的是 Shadowrocket（小火箭），需使用非中国大陆区的 Apple ID 在 App Store 购买下载。部分品牌（如快狸）也提供自研客户端。',
+    a: '支持通用订阅的机场通常在 iOS 端搭配 Shadowrocket（小火箭）使用，需非大陆区 Apple ID 购买；采用专用客户端体系的服务商则使用对应配套应用（如快狸 iOS 配套 Nextin，乌龟加速提供 iOS 专属客户端）。',
     href: '/clients/shadowrocket-guide/',
-    linkText: '查看 Shadowrocket 教程',
+    linkText: '查看 Shadowrocket 与专用客户端说明',
   },
   {
     q: '如何判断机场是否适合AI工具？',
@@ -149,6 +149,7 @@ const homeSchemas = [
       <div class="hero-actions">
         <a href="/airport-recommend/" class="btn btn-primary">查看最新机场推荐</a>
         <a href="/2027/" class="btn btn-secondary">2027机场选购指南</a>
+        <a href="/articles/clash-airport-recommend/" class="btn btn-ghost">Clash 机场推荐 →</a>
         <a href="/plans/" class="btn btn-ghost">比较套餐价格 →</a>
       </div>
 
@@ -160,8 +161,11 @@ const homeSchemas = [
   <section class="brand-strip-section" aria-label="年度品牌推荐概览">
     <div class="container">
       <div class="brand-strip-header">
-        <span class="brand-strip-label">2026 编辑推荐前六席</span>
-        <a href="/brands/" class="brand-strip-all">查看全部 30 家品牌名录 →</a>
+        <span class="brand-strip-label">2026 编辑重点推荐（前七席）</span>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+          <a href="/articles/clash-airport-recommend/" class="brand-strip-all">Clash 兼容核查表 →</a>
+          <a href="/brands/" class="brand-strip-all">查看全部 31 家品牌名录 →</a>
+        </div>
       </div>
       <div class="brand-strip">
         {TOP_SIX_BRANDS.map((brand) => {
@@ -190,32 +194,35 @@ const homeSchemas = [
         <span class="section-eyebrow">2026 年度目录</span>
         <h2 class="section-title" id="rankings-title">2026最新机场推荐排行榜</h2>
         <p class="section-desc">
-          从套餐费用、流量额度、节点线路与使用条件了解不同机场，快速查看值得关注的网络服务。以下为站长核对资料后的编辑推荐前六名。
+          从套餐费用、流量额度、节点线路与客户端使用方式了解不同机场。以下为根据品牌公开资料核对整理的重点推荐品牌（实际体验受地区、运营商与客户端影响）。
+        </p>
+        <p class="disclosure-note">
+          推广披露：以下部分「前往官网」入口含商业推广邀请码，套餐价格、折扣与服务条件请以品牌官网结算页实时展示为准。
         </p>
       </div>
 
-      <!-- 首位快狸强化展示 -->
+      <!-- 首位乌龟加速强化展示 -->
       <article class="featured-brand-card">
         <div class="featured-brand-card__head">
           <div class="brand-identity">
             <span class="rank-index rank-index--top">01</span>
-            <BrandMark name={kuaili.name} rank={1} size={48} />
+            <BrandMark name={topOne.name} rank={1} size={48} />
             <div>
               <div class="brand-name-row">
-                <h3 class="brand-title">{kuaili.name}</h3>
+                <h3 class="brand-title">{topOne.name}</h3>
                 <span class="badge badge--blue">第一顺位推荐</span>
-                {kuaili.foundedYear && <span class="badge">{kuaili.foundedYear} 年开业</span>}
+                <span class="badge">专属多端客户端</span>
               </div>
-              <p class="brand-sub">IEPL 专线 · VLESS 协议 · 自研客户端 · 不限制同时在线设备数</p>
+              <p class="brand-sub">电信CTG + 移动CMIN2 + 联通9929/10099 · 多地动态家宽 · Win/Android/iOS/软路由</p>
             </div>
           </div>
 
           <div class="brand-actions">
-            <a href={kuaili.reviewSlug} class="btn btn-secondary">查看深度评测</a>
+            <a href={topOne.reviewSlug} class="btn btn-secondary">查看深度评测</a>
             <a
-              href={kuaili.officialUrl}
+              href={topOne.officialUrl}
               target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+              rel="sponsored nofollow noopener noreferrer"
               class="btn btn-primary"
             >
               前往官网
@@ -223,11 +230,11 @@ const homeSchemas = [
           </div>
         </div>
 
-        <p class="featured-brand-card__desc">{kuaili.summary}</p>
+        <p class="featured-brand-card__desc">{topOne.summary}</p>
 
         <div class="featured-brand-card__grid">
           <div class="kuaili-plans">
-            {kuaili.plans.map((plan) => (
+            {topOne.plans.slice(0, 3).map((plan) => (
               <div class="mini-plan">
                 <span class="mini-plan__name">{plan.name}</span>
                 <span class="mini-plan__price">¥{plan.priceCny}</span>
@@ -238,24 +245,24 @@ const homeSchemas = [
 
           <div class="kuaili-highlights">
             <div class="highlight-tags">
-              {kuaili.highlights.map((tag) => (
+              {topOne.highlights.map((tag) => (
                 <span class="badge">{tag}</span>
               ))}
             </div>
-            {kuaili.promoCode && (
+            {topOne.promoCode && (
               <div class="promo-box">
-                <span>优惠码：</span>
-                <code class="promo-code">{kuaili.promoCode}</code>
-                <button type="button" class="copy-btn" data-copy={kuaili.promoCode}>复制</button>
+                <span>8.8折优惠码：</span>
+                <code class="promo-code">{topOne.promoCode}</code>
+                <button type="button" class="copy-btn" data-copy={topOne.promoCode}>复制</button>
               </div>
             )}
           </div>
         </div>
       </article>
 
-      <!-- #2-#6 统一产品目录行 -->
+      <!-- #2-#7 统一产品目录行 -->
       <div class="directory-list">
-        {otherTopFive.map((brand) => {
+        {otherTopBrands.map((brand) => {
           const entry = brand.plans[0];
           return (
             <article class="directory-row">
@@ -289,7 +296,7 @@ const homeSchemas = [
                 <a
                   href={brand.officialUrl}
                   target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
+                  rel="sponsored nofollow noopener noreferrer"
                   class="btn btn-primary"
                 >
                   前往官网
@@ -301,7 +308,7 @@ const homeSchemas = [
       </div>
 
       <div class="section-footer-cta">
-        <a href="/rankings/" class="btn btn-secondary">查看全部 30 家机场排行榜与完整名录 →</a>
+        <a href="/rankings/" class="btn btn-secondary">查看全部 31 家机场排行榜与完整名录 →</a>
       </div>
     </div>
   </section>
@@ -311,7 +318,7 @@ const homeSchemas = [
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">跨年度专题</span>
-        <h2 class="section-title" id="years-title">2026 年度实测档案与 2027 选购前瞻</h2>
+        <h2 class="section-title" id="years-title">2026 年度核对档案与 2027 选购前瞻</h2>
         <p class="section-desc">
           严格区分已完成核对的 2026 年度现行资料与面向 2027 年的跨年选购方法，不自动替换年份、不提前编造未来测速数据。
         </p>
@@ -323,11 +330,11 @@ const homeSchemas = [
           <span class="badge badge--blue">已复核档案 · {EDITORIAL_YEARS.lastSubstantiveReview}</span>
           <h3>2026 年度机场专题</h3>
           <p>
-            汇总 30 家已导入品牌的现行价格口径、月付/年付/一次性方案结构，以及 Clash Verge Rev 与 Shadowrocket 的当前兼容实践。
+            汇总 31 家已导入品牌的公开价格口径、月付/年付/一次性方案结构，以及 Clash 订阅与专用客户端的当前兼容现状。
           </p>
           <ul class="year-card__list">
-            <li>前六固定编辑推荐与 30 家完整目录</li>
-            <li>月付 12–30 元档位横向价格拆解</li>
+            <li>重点推荐品牌与 31 家完整目录</li>
+            <li>月付 15–30 元档位与历史价格变动拆解</li>
             <li>2026 年 12 月最新核对记录</li>
           </ul>
           <a href="/2026/" class="btn btn-primary">进入 2026 年度专题</a>
@@ -358,7 +365,7 @@ const homeSchemas = [
         <span class="section-eyebrow">同口径静态价表</span>
         <h2 class="section-title" id="plans-title">最新套餐与价格对比</h2>
         <p class="section-desc">
-          按月付、年付、一次性分类固定展示真实套餐金额与流量额度，不进行跨周期混排或智能推荐。
+          按月付、年付、一次性分类固定展示公开套餐金额与流量额度，不进行跨周期混排或智能推荐。部分外链包含推广参数，实际价格以品牌官网结算页为准。
         </p>
       </div>
 
@@ -468,7 +475,7 @@ const homeSchemas = [
       </div>
 
       <div class="section-footer-cta">
-        <a href="/plans/" class="btn btn-secondary">打开完整 30 家套餐价格库 →</a>
+        <a href="/plans/" class="btn btn-secondary">打开完整 31 家套餐价格库与历史变动 →</a>
       </div>
     </div>
   </section>
@@ -508,28 +515,28 @@ const homeSchemas = [
       </div>
 
       <div class="reviews-layout">
-        <a href="/reviews/kuaili/" class="review-feature">
+        <a href="/reviews/wuguijiasu/" class="review-feature">
           <div class="review-cover review-cover--hero">
             <svg viewBox="0 0 480 220" fill="none" aria-hidden="true">
               <rect width="480" height="220" fill="#101216" />
               <path d="M20 170C140 165 200 60 320 65C400 68 440 40 470 30" stroke="#2B8CFF" stroke-width="4" />
               <path d="M20 190C150 185 210 85 330 90C410 93 445 65 470 55" stroke="#515866" stroke-width="18" opacity="0.45" />
               <text x="28" y="48" fill="#FFFFFF" font-size="16" font-weight="700">NO.01 · 重点评测</text>
-              <text x="28" y="196" fill="#9CA3AF" font-size="13">IEPL 专线 · VLESS · 不限设备 · 月付/年付/永久包</text>
+              <text x="28" y="196" fill="#9CA3AF" font-size="13">三网双程优化 · 动态家宽 · 专属多端客户端 · 8.8折码</text>
             </svg>
           </div>
           <div class="review-feature__body">
-            <span class="badge badge--blue">第一顺位 · 重点长评</span>
-            <h3>快狸机场评测：月付、年付与不限时套餐怎么选</h3>
+            <span class="badge badge--blue">第一顺位 · 新收录评测</span>
+            <h3>乌龟加速评测：三网双程优化、动态家宽与专属多端客户端全解析</h3>
             <p>
-              完整拆解小狸月付包（12元/100GB）、轻量森狸年付套餐与狸王永久不限时包（99元/100GB）的成本差异，结合自研客户端与不限设备数量特性分析适用人群。
+              完整拆解 Mini（28.8元/200GB）、Pro（65.8元/500GB）、Max（98.8元/800GB）与企业商务版（378元/3500GB）的流量成本，核对 8.8 折优惠码「乌龟加速全新升级2027」与四端客户端体验。
             </p>
             <span class="review-link">阅读完整评测 →</span>
           </div>
         </a>
 
         <div class="reviews-subgrid">
-          {otherTopFive.map((b, idx) => (
+          {otherTopBrands.map((b, idx) => (
             <a href={b.reviewSlug || '/reviews/'} class="review-mini">
               <div class="review-mini__head">
                 <span class="rank-index">0{b.rank}</span>
@@ -537,7 +544,7 @@ const homeSchemas = [
               </div>
               <h3>{b.name}机场评测</h3>
               <p>{b.summary}</p>
-              <span class="review-link">查看评测 ({idx + 2}/6) →</span>
+              <span class="review-link">查看评测 ({idx + 2}/7) →</span>
             </a>
           ))}
         </div>
@@ -1554,5 +1561,18 @@ const homeSchemas = [
   .home-faq-link {
     font-size: 0.8125rem;
     font-weight: 600;
+  }
+  .disclosure-note {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  main > .section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
   }
 </style>

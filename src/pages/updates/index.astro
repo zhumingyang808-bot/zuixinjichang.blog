@@ -23,7 +23,8 @@ const description = '记录最新机场站内品牌资料复核日期、套餐�
           <article class="timeline-item">
             <div class="timeline-head">
               <span class="badge badge--blue">{rec.category}</span>
-              <time datetime={rec.date}>{rec.date}</time>
+              <time datetime={rec.date}>核对日期：{rec.date}</time>
+              {rec.effectiveDate && <span>· {rec.effectiveDate}</span>}
             </div>
             <h2><a href={rec.targetUrl}>{rec.title}</a></h2>
             <p>{rec.summary}</p>

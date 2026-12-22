@@ -11,7 +11,10 @@
     "astro": "astro",
     "check": "astro check",
     "audit:content": "node scripts/audit-content.mjs",
-    "audit:seo": "node scripts/audit-seo.mjs"
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "indexnow:dry": "node scripts/indexnow-dryrun.mjs",
+    "indexnow:verify": "node scripts/indexnow-verify.mjs",
+    "indexnow:submit": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

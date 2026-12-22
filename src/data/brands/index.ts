@@ -5,6 +5,7 @@ export interface BrandPlan {
   brandId: string;
   name: string;
   priceCny: number;
+  discountedPriceCny?: number;
   cycle: BillingCycle;
   cycleLabel: string;
   trafficGb: number | null;
@@ -19,9 +20,12 @@ export interface BrandItem {
   name: string;
   enName?: string;
   officialUrl: string;
+  pauseFrontendRedirect?: boolean;
+  pauseReason?: string;
   promoCode?: string;
   promoNote?: string;
   foundedYear?: string;
+  clientType?: 'dedicated' | 'clash-confirmed' | 'unverified';
   summary: string;
   highlights: string[];
   reviewSlug?: string;
@@ -29,75 +33,157 @@ export interface BrandItem {
   plans: BrandPlan[];
 }
 
+export interface PriceChangeRecord {
+  verifiedDate: string;
+  effectiveNote: string;
+  brandName: string;
+  planName: string;
+  before: string;
+  after: string;
+  sourceNote: string;
+}
+
+export const PRICE_CHANGE_HISTORY: PriceChangeRecord[] = [
+  {
+    verifiedDate: '2026-12-22',
+    effectiveNote: '站长最新确认入门报价',
+    brandName: '快狸',
+    planName: '入门套餐（具体名称与配额以官网结算页为准）',
+    before: '2026-12-09 历史记录 ¥12/100GB；2026-12-22 阶段记录 ¥22/150GB（8折参考 ¥17.60）',
+    after: '最新确认入门报价 ¥15 起（套餐名称、流量额度、续费价及 kl888 适用范围待官网结算页核验）',
+    sourceNote: '2026-12-22 站长最新确认快狸 15 元报价，未确认字段暂停展示确定性参数',
+  },
+  {
+    verifiedDate: '2026-12-22',
+    effectiveNote: '新品牌入库',
+    brandName: '乌龟加速',
+    planName: 'Mini / Pro / Max / 企业商务版',
+    before: '此前未收录',
+    after: 'Mini ¥28.8/200GB、Pro ¥65.8/500GB、Max ¥98.8/800GB、企业商务版 ¥378/3500GB（8.8折码 乌龟加速全新升级2027）',
+    sourceNote: '2026-12-22 首次纳入编辑推荐首位',
+  },
+];
+
 export const BRANDS: BrandItem[] = [
   {
-    id: 'kuaili',
+    id: 'wuguijiasu',
     rank: 1,
+    isTopSix: true,
+    name: '乌龟加速',
+    enName: 'WuGuiJiaSu',
+    officialUrl: 'https://wgjsq.org/#/login?code=nWYnAbLF',
+    promoCode: '乌龟加速全新升级2027',
+    promoNote: '8.8折优惠码，每账号最多 3 次，2027年3月10日 23:59 截止（以官网结算为准）',
+    clientType: 'dedicated',
+    summary:
+      '三网双程各自优化中转（电信 CTG + 移动 CMIN2 + 联通 9929/10099）搭配多地动态家宽，品牌公开资料标注全节点支持主流 AI 与流媒体解锁，提供 Windows / Android / iOS / 软路由专属多端客户端。',
+    highlights: [
+      '电信CTG + 移动CMIN2 + 联通9929/10099',
+      '三网双程优化中转 + 多地动态家宽',
+      '全节点支持主流 AI 与流媒体解锁（公开资料）',
+      '专属多端客户端（Win/Android/iOS/软路由）',
+      '8.8折码：乌龟加速全新升级2027',
+    ],
+    reviewSlug: '/reviews/wuguijiasu/',
+    reviewedAt: '2026-12-22',
+    plans: [
+      {
+        id: 'wuguijiasu-mini-200',
+        brandId: 'wuguijiasu',
+        name: 'Mini-包月200G',
+        priceCny: 28.8,
+        discountedPriceCny: 25.34,
+        cycle: 'monthly',
+        cycleLabel: '月付',
+        trafficGb: 200,
+        trafficLabel: '200GB/月',
+        note: '8.8折优惠参考约 ¥25.34/月，实际以结算页为准',
+      },
+      {
+        id: 'wuguijiasu-pro-500',
+        brandId: 'wuguijiasu',
+        name: 'Pro-包月500G',
+        priceCny: 65.8,
+        discountedPriceCny: 57.9,
+        cycle: 'monthly',
+        cycleLabel: '月付',
+        trafficGb: 500,
+        trafficLabel: '500GB/月',
+        note: '8.8折优惠参考约 ¥57.90/月',
+      },
+      {
+        id: 'wuguijiasu-max-800',
+        brandId: 'wuguijiasu',
+        name: 'Max-包月800G',
+        priceCny: 98.8,
+        discountedPriceCny: 86.94,
+        cycle: 'monthly',
+        cycleLabel: '月付',
+        trafficGb: 800,
+        trafficLabel: '800GB/月',
+        note: '8.8折优惠参考约 ¥86.94/月',
+      },
+      {
+        id: 'wuguijiasu-biz-3500',
+        brandId: 'wuguijiasu',
+        name: '企业-商务版周期性',
+        priceCny: 378,
+        cycle: 'unknown',
+        cycleLabel: '周期性（以官网为准）',
+        trafficGb: 3500,
+        trafficLabel: '3500GB',
+        note: '企业商务大流量周期套餐，具体重置周期以官网结算页为准',
+      },
+    ],
+  },
+  {
+    id: 'kuaili',
+    rank: 2,
     isTopSix: true,
     name: '快狸',
     enName: 'KuaiLi',
     officialUrl: 'https://aolaiyun01.kuailiaff.com/#/?code=OYKzjZdm',
-    promoCode: 'kl888',
+    promoNote: '历史曾见优惠码 kl888，当前对 15 元新报价是否适用及折扣规则待官网结算页核验',
     foundedYear: '2023',
+    clientType: 'dedicated',
     summary:
-      '面向极客、跨境电商、设计师及外贸企业的高性价比网络加速服务商，支持 VLESS 协议与 IEPL 专线，提供月付、轻量年付与永久不限时套餐，不限制同时在线客户端数量。',
+      '2023 年开业的网络加速服务商，采用专用客户端模式（Windows / macOS / Android 自研客户端，iOS 配套 Nextin）。最新确认入门报价 ¥15 起，操作简洁且减少敏感配置跨应用传递；具体套餐名称、流量配额、续费价及优惠规则以官网结算页为准。',
     highlights: [
-      'IEPL 专线 + 三网优化',
-      'VLESS 协议 · 60+ 节点',
-      '流媒体与 AI 全解锁',
-      '自研客户端 · 不限设备数',
-      '港20 / 台10 / 日10 / 新10 / 美10',
+      '最新确认入门报价 ¥15 起（细则以官网为准）',
+      'Windows / macOS / Android 自研专用客户端',
+      'iOS 配套 App Store 官方应用 Nextin',
+      '减少敏感订阅配置跨应用传递 · 官方渠道获取',
     ],
     reviewSlug: '/reviews/kuaili/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
-        id: 'kuaili-monthly-100',
+        id: 'kuaili-entry-15',
         brandId: 'kuaili',
-        name: '小狸月付包',
-        priceCny: 12,
-        cycle: 'monthly',
-        cycleLabel: '月付',
-        trafficGb: 100,
-        trafficLabel: '100GB/月',
-      },
-      {
-        id: 'kuaili-annual-66',
-        brandId: 'kuaili',
-        name: '轻量森狸年付套餐',
-        priceCny: 8,
-        cycle: 'annual',
-        cycleLabel: '年付（按月折算口径）',
-        trafficGb: 66,
-        trafficLabel: '66GB/月',
-        note: '原件标注 8元/66GB，具体年付总额以官网结算页为准',
-      },
-      {
-        id: 'kuaili-onetime-100',
-        brandId: 'kuaili',
-        name: '狸王-永久不限时套餐',
-        priceCny: 99,
-        cycle: 'onetime',
-        cycleLabel: '一次性不限时',
-        trafficGb: 100,
-        trafficLabel: '100GB 总量',
+        name: '入门套餐（最新报价）',
+        priceCny: 15,
+        cycle: 'unknown',
+        cycleLabel: '周期以官网结算页为准',
+        trafficGb: null,
+        trafficLabel: '流量与周期以官网为准',
+        note: '2026-12-22 确认最新报价 ¥15 起；套餐名称、流量额度、续费价及优惠码适用范围待官网结算页核验，暂不套用旧版 150GB 或 8 折口径',
       },
     ],
   },
   {
     id: 'jilianyun',
-    rank: 2,
+    rank: 3,
     isTopSix: true,
     name: '极连云',
     enName: 'JiLianYun',
     officialUrl: 'https://haozevpn02.jlyvipaff.com/#/?code=PeduYWnr',
     promoCode: 'jly888',
-    promoNote: '文末汇总亦见大写 JLY888，建议下单前在官网核对大小写',
+    promoNote: '资料中见小写 jly888 与大写 JLY888，优惠有效性以官网结算页为准',
     summary:
       '主打轻量稳定入门的月付机场方案，18 元/月提供 100GB 流量，适合日常网页浏览、社交沟通与基础海外网络访问。',
-    highlights: ['18元/月 100GB', '月付低门槛', '支持优惠码 jly888'],
+    highlights: ['18元/月 100GB', '月付低门槛', '优惠码 jly888（以结算页为准）'],
     reviewSlug: '/reviews/jilianyun/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
         id: 'jilianyun-monthly-100',
@@ -113,18 +199,18 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'guangnianti',
-    rank: 3,
+    rank: 4,
     isTopSix: true,
     name: '光年梯',
     enName: 'GuangNianTi',
     officialUrl: 'https://1579.gntaff.com/#/?code=PzvG9uPl',
     promoCode: 'gnt80',
-    promoNote: '文末汇总亦见大写 GNT80',
+    promoNote: '资料中见小写 gnt80 与大写 GNT80，优惠有效性以官网结算页为准',
     summary:
-      '同价位下提供 110GB 月流量的实用型机场，18 元/月起步，结合优惠码适合对百吉流量略有余量需求的个人用户。',
-    highlights: ['18元/月 110GB', '月付灵活续费', '支持优惠码 gnt80'],
+      '同价位下提供 110GB 月流量的实用型机场，18 元/月起步，适合对百吉流量略有余量需求的个人用户。',
+    highlights: ['18元/月 110GB', '月付灵活续费', '优惠码 gnt80（以结算页为准）'],
     reviewSlug: '/reviews/guangnianti/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
         id: 'guangnianti-monthly-110',
@@ -140,17 +226,18 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'dalaoyun',
-    rank: 4,
+    rank: 5,
     isTopSix: true,
     name: '大佬云',
     enName: 'DaLaoYun',
     officialUrl: 'https://liu01.dalaoyunaff.com/#/?code=2t5G89x2',
     promoCode: 'dly88',
+    promoNote: '优惠有效性以官网结算页为准',
     summary:
-      '20 元档位内的入门选择，基础方案 19.9 元起，支持优惠码 dly88，购买前建议在官网确认对应流量与重置周期。',
-    highlights: ['19.9元起入门门槛', '支持优惠码 dly88'],
+      '20 元档位内的入门选择，基础方案 19.9 元起，购买前建议在官网确认对应流量与重置周期。',
+    highlights: ['19.9元起入门门槛', '优惠码 dly88（以结算页为准）'],
     reviewSlug: '/reviews/dalaoyun/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
         id: 'dalaoyun-entry',
@@ -166,7 +253,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'guangsuyun',
-    rank: 5,
+    rank: 6,
     isTopSix: true,
     name: '光速云',
     enName: 'GuangSuYun',
@@ -175,7 +262,7 @@ export const BRANDS: BrandItem[] = [
       '兼顾月付性价比与大流量一次性永久包的机场服务，17 元/月享 110GB，同时提供 147 元 247GB 的斯诺克一次性永久套餐。',
     highlights: ['17元/月 110GB', '147元/247GB 一次性永久包', '双周期灵活选择'],
     reviewSlug: '/reviews/guangsuyun/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
         id: 'guangsuyun-monthly-110',
@@ -201,7 +288,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'muguang',
-    rank: 6,
+    rank: 7,
     isTopSix: true,
     name: '暮光加速',
     enName: 'Twilight',
@@ -210,7 +297,7 @@ export const BRANDS: BrandItem[] = [
       '标准 20 元/月基础套餐定位的机场服务商，价格清晰直观，适合偏好固定月付预算的日常用户。',
     highlights: ['基础套餐 ¥20.00/月', '价格清晰直观'],
     reviewSlug: '/reviews/muguang/',
-    reviewedAt: '2026-12-09',
+    reviewedAt: '2026-12-22',
     plans: [
       {
         id: 'muguang-monthly-base',
@@ -226,7 +313,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'xingdaomeng',
-    rank: 7,
+    rank: 8,
     isTopSix: false,
     name: '星岛梦',
     officialUrl: 'https://kfccbb.xingdaomeng.com/#/?code=lzOA8uny',
@@ -250,7 +337,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'zhuguangyun',
-    rank: 8,
+    rank: 9,
     isTopSix: false,
     name: '逐光云',
     officialUrl: 'https://yp76688.kosingaff.com/#/register?code=KJxZyDig',
@@ -273,7 +360,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'feimao',
-    rank: 9,
+    rank: 10,
     isTopSix: false,
     name: '飞猫',
     officialUrl: 'https://flycat1.flycatvipaff.cc//#/?code=8WRuZkm8',
@@ -297,7 +384,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'weituyun',
-    rank: 10,
+    rank: 11,
     isTopSix: false,
     name: '唯兔云',
     officialUrl: 'https://fast.v2yunvipaff.com/#/?code=NGLIDY3a',
@@ -320,7 +407,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'shandianshu',
-    rank: 11,
+    rank: 12,
     isTopSix: false,
     name: '闪电鼠',
     officialUrl: 'https://eothvip01.shandianshuaff.com/#/?code=kfF5SFIV',
@@ -343,7 +430,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'weifeng',
-    rank: 12,
+    rank: 13,
     isTopSix: false,
     name: '微风',
     officialUrl: 'https://edp01.breezenetaff.com/#/?code=BqigAVZu',
@@ -365,7 +452,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'lingmao',
-    rank: 13,
+    rank: 14,
     isTopSix: false,
     name: '灵猫',
     officialUrl: 'https://kuaili080.civetaff.com/#/?code=uGNaHzV7',
@@ -387,7 +474,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'ermaoyun',
-    rank: 14,
+    rank: 15,
     isTopSix: false,
     name: '二猫云',
     officialUrl: 'https://vip.ermaoaff.com/#/?code=O5q9z8Tf',
@@ -409,7 +496,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'shenxing',
-    rank: 15,
+    rank: 16,
     isTopSix: false,
     name: '神行加速',
     officialUrl: 'https://fugui0077.shenxingaff.com/#/?code=ah9JbqpX',
@@ -432,7 +519,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'kuajie',
-    rank: 16,
+    rank: 17,
     isTopSix: false,
     name: '跨界',
     officialUrl: 'https://vip02.kuajieaff.com/#/?code=dLp6LdHw',
@@ -454,7 +541,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'huanqiuti',
-    rank: 17,
+    rank: 18,
     isTopSix: false,
     name: '环球梯',
     officialUrl: 'https://123pps01.huanqiutiaff.com/#/?code=ah9JbqpX',
@@ -477,7 +564,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'feiv',
-    rank: 18,
+    rank: 19,
     isTopSix: false,
     name: '飞V',
     officialUrl: 'https://varnexa.flyvaff.com/#/?code=CRqkWKf1',
@@ -499,7 +586,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'quanqiuyun',
-    rank: 19,
+    rank: 20,
     isTopSix: false,
     name: '全球云',
     officialUrl: 'https://sswdh.gcvipaff.com/#/?code=t8B4DkKZ',
@@ -521,7 +608,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'tiziyun',
-    rank: 20,
+    rank: 21,
     isTopSix: false,
     name: '梯子云 LadderCloud',
     officialUrl: 'https://varnexa.ladderaff.com/#/?code=TrwseiPX',
@@ -543,7 +630,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'wuyoulianjie',
-    rank: 21,
+    rank: 22,
     isTopSix: false,
     name: '无忧链接',
     officialUrl: 'https://vip02.worryfreeaff.com/#/?code=Ru9k7ocm',
@@ -565,7 +652,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'u1s1',
-    rank: 22,
+    rank: 23,
     isTopSix: false,
     name: 'U1S1',
     officialUrl: 'https://pkdj7.vipaff.cc/#/?code=WmE30CMh',
@@ -587,7 +674,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'sujie',
-    rank: 23,
+    rank: 24,
     isTopSix: false,
     name: '速界',
     officialUrl: 'https://lqy001.speedworldaff.com/#/?code=ysM6ozIh',
@@ -609,10 +696,12 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'liulianyun',
-    rank: 24,
+    rank: 25,
     isTopSix: false,
     name: '榴莲云',
     officialUrl: 'http://853vip01.liulianyunaff.com/#/?code=3fXIMN8g',
+    pauseFrontendRedirect: true,
+    pauseReason: '原始入口为 HTTP 明文地址，前台暂缓直跳，等待核实 HTTPS 安全地址',
     promoCode: 'll88',
     summary: '小榴莲基础套餐 24 元/月包含 140GB 流量，支持优惠码 ll88。',
     highlights: ['24元/月 140GB', '优惠码 ll88'],
@@ -632,7 +721,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'edgenova',
-    rank: 25,
+    rank: 26,
     isTopSix: false,
     name: 'edgenova',
     officialUrl: 'https://everett7623.edgenovaaff.cc/#/register?code=tT3McfnN',
@@ -654,7 +743,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'lingdongyun',
-    rank: 26,
+    rank: 27,
     isTopSix: false,
     name: '灵动云',
     officialUrl: 'https://varnexa.lingdongaff.com/#/?code=PJmSsDfJ',
@@ -676,7 +765,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'shanyue',
-    rank: 27,
+    rank: 28,
     isTopSix: false,
     name: '闪跃',
     officialUrl: 'https://jielun0227.flashleapaff.com/#/?code=uyTPETiU',
@@ -698,7 +787,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'langwang',
-    rank: 28,
+    rank: 29,
     isTopSix: false,
     name: '浪网 WaveNet',
     officialUrl: 'https://varnexa.wavenetaff.com/#/?code=EtUa3dVc',
@@ -720,7 +809,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'yinxingren',
-    rank: 29,
+    rank: 30,
     isTopSix: false,
     name: '隐形人',
     officialUrl: 'https://varnexa.invisibleaff.com/#/?code=nLYV0HvD',
@@ -742,7 +831,7 @@ export const BRANDS: BrandItem[] = [
   },
   {
     id: 'yunjiexian',
-    rank: 30,
+    rank: 31,
     isTopSix: false,
     name: '云界线',
     officialUrl: 'https://youxia01.yunjiexianaff.com/#/?code=EEtGfjWP',
@@ -772,6 +861,8 @@ export const ALL_PLANS = BRANDS.flatMap((brand) =>
     brandName: brand.name,
     brandRank: brand.rank,
     officialUrl: brand.officialUrl,
+    pauseFrontendRedirect: brand.pauseFrontendRedirect,
+    pauseReason: brand.pauseReason,
     promoCode: brand.promoCode,
     reviewSlug: brand.reviewSlug,
   }))

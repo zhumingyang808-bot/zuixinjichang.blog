@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ALL_PLANS } from '../../data/brands/index';
+import { ALL_PLANS, BRANDS, PRICE_CHANGE_HISTORY } from '../../data/brands/index';
 
 const title = '机场套餐价格库：月付、年付、一次性永久包同口径对比 - 最新机场';
 const description =
-  '汇总最新机场 30 家品牌的月付、年付与一次性不限时套餐价格、流量额度、优惠码及单位流量参考成本，同口径固定展示。';
+  '汇总最新机场 31 家品牌的月付、年付与一次性不限时套餐价格、历史价格变动、流量额度与优惠码，同口径固定展示。';
 
 const monthlyPlans = ALL_PLANS.filter((p) => p.cycle === 'monthly');
 const annualPlans = ALL_PLANS.filter((p) => p.cycle === 'annual');
@@ -18,10 +18,13 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
   <section class="section">
     <div class="container" data-pagefind-body>
       <div class="section-header">
-        <span class="section-eyebrow">套餐价格库</span>
+        <span class="section-eyebrow">套餐价格库 · 共 {BRANDS.length} 家品牌</span>
         <h1 class="section-title">机场套餐价格库（同口径分类展示）</h1>
         <p class="section-desc">
-          严格按「月付 → 年付 → 一次性」固定顺序呈现全部有效套餐。不同周期不可直接混排，年付缺总额时不反推，不限时总量不写成月流量。
+          严格按「月付 → 年付 → 一次性 → 周期待核」分类展示公开资料核对结果。年付仅展示实际年付总额，不与月付混排；周期待核套餐不参与月付比价。
+        </p>
+        <p class="disclosure-note">
+          推广关系与数据说明：本页部分官网入口为推广链接，套餐价格、折扣与重置规则均根据品牌公开资料整理，实际以各品牌官网结算页为准。
         </p>
       </div>
 
@@ -29,6 +32,7 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
         <a href="#monthly" class="btn btn-secondary">月付套餐 ({monthlyPlans.length})</a>
         <a href="#annual" class="btn btn-secondary">年付套餐 ({annualPlans.length})</a>
         <a href="#onetime" class="btn btn-secondary">一次性不限时 ({onetimePlans.length})</a>
+        <a href="#price-history" class="btn btn-secondary">历史价格变动 ({PRICE_CHANGE_HISTORY.length})</a>
         <a href="#chart" class="btn btn-ghost">查看月付流量对比图 ↓</a>
       </div>
 
@@ -59,7 +63,13 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
                   <td>{p.trafficLabel}</td>
                   <td>{perGb}</td>
                   <td>{p.promoCode ? <code>{p.promoCode}</code> : '暂无'}</td>
-                  <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                  <td>
+                    {p.pauseFrontendRedirect ? (
+                      <span class="paused-note" title={p.pauseReason}>安全地址核实中（暂缓直跳）</span>
+                    ) : (
+                      <a href={p.officialUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网 →</a>
+                    )}
+                  </td>
                 </tr>
               );
             })}
@@ -90,7 +100,13 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
                 <td><strong>¥{p.priceCny}</strong></td>
                 <td>{p.trafficLabel}</td>
                 <td>{p.note || '年付周期以官网结算页为准'}</td>
-                <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                <td>
+                  {p.pauseFrontendRedirect ? (
+                    <span class="paused-note" title={p.pauseReason}>安全地址核实中（暂缓直跳）</span>
+                  ) : (
+                    <a href={p.officialUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网 →</a>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -122,7 +138,13 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
                   <td><strong>¥{p.priceCny}</strong></td>
                   <td>{p.trafficLabel}</td>
                   <td>{perGb}</td>
-                  <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                  <td>
+                    {p.pauseFrontendRedirect ? (
+                      <span class="paused-note" title={p.pauseReason}>安全地址核实中（暂缓直跳）</span>
+                    ) : (
+                      <a href={p.officialUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网 →</a>
+                    )}
+                  </td>
                 </tr>
               );
             })}
@@ -151,9 +173,15 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
                     <td>#{p.brandRank}</td>
                     <td><strong>{p.brandName}</strong></td>
                     <td>{p.name}</td>
-                    <td><strong>¥{p.priceCny} 起</strong></td>
-                    <td>原件未标注具体重置周期与流量，请于官网核实</td>
-                    <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网 →</a></td>
+                    <td><strong>¥{p.priceCny}</strong></td>
+                    <td>{p.note || '原件未标注具体重置周期与流量，请于官网核实，不参与月付比价'}</td>
+                    <td>
+                      {p.pauseFrontendRedirect ? (
+                        <span class="paused-note" title={p.pauseReason}>安全地址核实中（暂缓直跳）</span>
+                      ) : (
+                        <a href={p.officialUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网 →</a>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -161,6 +189,37 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
           </div>
         </>
       )}
+
+      <section id="price-history" class="history-box">
+        <h2>历史价格与套餐变动记录（有来源依据）</h2>
+        <p class="chart-desc">仅记录已完成资料核对的实际套餐变更，不编造无依据的历史价格曲线。</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>核对日期</th>
+                <th>生效说明</th>
+                <th>品牌</th>
+                <th>涉及套餐</th>
+                <th>变更前口径</th>
+                <th>变更后口径</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRICE_CHANGE_HISTORY.map((item) => (
+                <tr>
+                  <td>{item.verifiedDate}</td>
+                  <td>{item.effectiveNote}</td>
+                  <td><strong>{item.brandName}</strong></td>
+                  <td>{item.planName}</td>
+                  <td>{item.before}</td>
+                  <td>{item.after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section id="chart" class="chart-box">
         <h2>同口径月付套餐：价格与月流量可视化对比</h2>
@@ -190,6 +249,27 @@ const monthlyWithGb = monthlyPlans.filter((p) => p.trafficGb && p.trafficGb > 0)
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 28px;
+  }
+  .disclosure-note {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  .paused-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .history-box {
+    margin-top: 40px;
+  }
+  .history-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
   }
   .group-heading {
     margin: 34px 0 14px;

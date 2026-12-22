@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 
 const articles = (await getCollection('articles', ({ data }) => !data.draft && data.category === 'review'));
 const title = '品牌深度评测中心 - 最新机场';
-const description = '最新机场对快狸、极连云、光年梯、大佬云、光速云、暮光加速等前六推荐品牌的套餐结构、优惠条件与适用人群深度评测。';
+const description = '最新机场对乌龟加速、快狸、极连云、光年梯、大佬云、光速云、暮光加速等重点推荐品牌的套餐结构、客户端兼容与适用人群深度评测。';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -14,7 +14,7 @@ const description = '最新机场对快狸、极连云、光年梯、大佬云�
         <span class="section-eyebrow">独立评测 · {articles.length} 篇</span>
         <h1 class="section-title">重点机场品牌深度评测</h1>
         <p class="section-desc">
-          围绕本站编辑推荐前六顺位品牌（快狸、极连云、光年梯、大佬云、光速云、暮光加速）逐家拆解真实套餐与选购细节。
+          围绕本站重点推荐品牌（乌龟加速、快狸、极连云、光年梯、大佬云、光速云、暮光加速）逐家拆解公开套餐资料、客户端兼容与选购注意点。本栏目文章内含商业推广链接。
         </p>
       </div>
 

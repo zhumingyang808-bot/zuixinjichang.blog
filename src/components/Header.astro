@@ -215,9 +215,15 @@ import { MAIN_NAV } from '../data/site';
     top: 0;
     z-index: 50;
     height: var(--header-height);
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: saturate(180%) blur(16px);
     border-bottom: 1px solid var(--border-silver);
+  }
+  @media (max-width: 768px) {
+    .site-header {
+      background: #FFFFFF;
+      backdrop-filter: none;
+    }
   }
   .header-inner {
     height: 100%;

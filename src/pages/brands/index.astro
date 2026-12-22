@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandMark from '../../components/BrandMark.astro';
 import { BRANDS } from '../../data/brands/index';
 
-const title = '全部机场品牌名录（30家完整档案与官网入口） - 最新机场';
+const title = '全部机场品牌名录（31家完整档案与官网入口） - 最新机场';
 const description =
-  '完整收录 30 家机场品牌档案，提供开业时间、入门套餐价格、流量额度、优惠码及官网直达入口，支持按品牌名称快速检索。';
+  '完整收录 31 家机场品牌公开资料与套餐档案，提供开业时间、入门套餐价格、流量额度、优惠码及官网直达入口。';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -15,7 +15,7 @@ const description =
         <span class="section-eyebrow">品牌档案库 · {BRANDS.length} 家</span>
         <h1 class="section-title">全部机场品牌名录</h1>
         <p class="section-desc">
-          以下档案按站长实测原件逐项去重整理，完整保留原始官网入口与优惠码信息。点击品牌名称可前往深度评测或官网主页。
+          以下档案根据品牌公开资料整理与逐项去重核对，完整记录套餐口径与优惠码备注。部分外链包含推广邀请码；涉及非 HTTPS 明文地址的品牌已暂缓前台直跳。
         </p>
       </div>
 
@@ -55,14 +55,18 @@ const description =
               {b.reviewSlug && (
                 <a href={b.reviewSlug} class="btn btn-secondary">阅读评测</a>
               )}
-              <a
-                href={b.officialUrl}
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
-                class="btn btn-primary"
-              >
-                访问品牌主页
-              </a>
+              {b.pauseFrontendRedirect ? (
+                <span class="btn btn-secondary paused-btn" title={b.pauseReason}>安全地址核实中（暂缓直跳）</span>
+              ) : (
+                <a
+                  href={b.officialUrl}
+                  target="_blank"
+                  rel="sponsored nofollow noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  访问品牌主页
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -150,5 +154,9 @@ const description =
     flex-wrap: wrap;
     gap: 8px;
     padding-top: 4px;
+  }
+  .paused-btn {
+    opacity: 0.72;
+    cursor: default;
   }
 </style>

@@ -4,9 +4,9 @@ import BrandMark from '../../components/BrandMark.astro';
 import { BRANDS } from '../../data/brands/index';
 import { SITE_CONFIG } from '../../data/site';
 
-const title = '2026最新机场排行榜：30家品牌固定排序与套餐一览 - 最新机场';
+const title = '2026最新机场排行榜：31家品牌固定排序与套餐一览 - 最新机场';
 const description =
-  '查看最新机场整理的2026年度30家机场排行榜，包含快狸、极连云、光年梯、大佬云、光速云、暮光加速等品牌入门价格、流量额度、优惠码与官网入口。';
+  '查看最新机场整理的2026年度31家机场排行榜，包含乌龟加速、快狸、极连云、光年梯、大佬云、光速云、暮光加速等品牌入门价格、流量额度、优惠码与官网入口。';
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -29,7 +29,10 @@ const itemListSchema = {
         <span class="section-eyebrow">全量榜单 · 共 {BRANDS.length} 家</span>
         <h1 class="section-title">2026最新机场排行榜</h1>
         <p class="section-desc">
-          本榜单基于站长实测与品牌原件核对整理，前六名编辑推荐顺序依次为快狸、极连云、光年梯、大佬云、光速云与暮光加速，第 7 至 30 名为建库时固定分配展示顺序。
+          本榜单根据品牌公开资料整理与套餐核对生成，前七位重点编辑推荐顺序依次为乌龟加速、快狸、极连云、光年梯、大佬云、光速云与暮光加速，其余品牌按建库固定顺序展示。实际使用体验受地区、运营商与客户端影响。
+        </p>
+        <p class="disclosure-note">
+          推广披露：本页部分「前往官网」按钮包含推广邀请码；顺序代表编辑推荐与固定目录展示，不代表客观测速排名。
         </p>
       </div>
 
@@ -46,7 +49,7 @@ const itemListSchema = {
                 <div>
                   <div class="rank-title-wrap">
                     <h2 class="rank-name">{brand.name}</h2>
-                    {brand.isTopSix && <span class="badge badge--blue">前六推荐</span>}
+                    {brand.isTopSix && <span class="badge badge--blue">重点推荐</span>}
                     {brand.foundedYear && <span class="badge">{brand.foundedYear}年</span>}
                     {brand.promoCode && <span class="badge">优惠码 {brand.promoCode}</span>}
                   </div>
@@ -71,14 +74,18 @@ const itemListSchema = {
                 ) : (
                   <a href={`/brands/#${brand.id}`} class="btn btn-secondary">品牌档案</a>
                 )}
-                <a
-                  href={brand.officialUrl}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  class="btn btn-primary"
-                >
-                  前往官网
-                </a>
+                {brand.pauseFrontendRedirect ? (
+                  <span class="btn btn-secondary paused-btn" title={brand.pauseReason}>安全地址核实中</span>
+                ) : (
+                  <a
+                    href={brand.officialUrl}
+                    target="_blank"
+                    rel="sponsored nofollow noopener noreferrer"
+                    class="btn btn-primary"
+                  >
+                    前往官网
+                  </a>
+                )}
               </div>
             </article>
           );
@@ -166,5 +173,18 @@ const itemListSchema = {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  .disclosure-note {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-silver);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  .paused-btn {
+    opacity: 0.72;
+    cursor: default;
   }
 </style>
